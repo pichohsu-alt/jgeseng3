@@ -184,7 +184,8 @@
   <!-- Desktop Navigation -->
   <nav class="max-w-5xl mx-auto px-3 sm:px-6 mt-4 hidden md:flex items-center gap-2">
     <button data-tab="home" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop bg-orange-500 text-white">🏝️ 單元闖關</button>
-    <button data-tab="library" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop bg-white text-orange-700">📚 課本匯入區</button>
+    <button data-tab="battle" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop bg-white text-orange-700">⚔️ 單字對戰</button>
+    <button data-tab="library" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-orange-700">📚 課本匯入區</button>
     <button data-tab="parent" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop bg-white text-orange-700">📋 學習紀錄</button>
   </nav>
 
@@ -256,6 +257,67 @@
         </div>
 
         <div id="stage-content" class="pt-4 border-t-2 border-dashed border-orange-200"></div>
+      </div>
+    </section>
+
+    <!-- TAB: BATTLE GAME (用積點兌換遊玩) -->
+    <section id="tab-battle" class="hidden space-y-4">
+      <div class="fun-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-black text-xl text-orange-700 flex items-center gap-2"><span>⚔️</span> 單字對戰小遊戲</h2>
+            <p class="text-xs sm:text-sm text-gray-500 font-medium mt-0.5">每次消耗 <b>5 ⭐ 積點</b> 入場，打敗英文小怪獸就贏得勝利獎勵！</p>
+          </div>
+          <div class="px-4 py-1.5 rounded-full bg-yellow-100 border-2 border-yellow-300 font-black text-amber-700 text-sm">
+            目前積點：<span id="battle-points-text">0</span> ⭐
+          </div>
+        </div>
+
+        <div id="battle-lobby" class="text-center py-8 px-4 rounded-2xl bg-gradient-to-br from-orange-50 via-amber-50 to-sky-50 border-2 border-dashed border-orange-200 space-y-4">
+          <div class="text-6xl animate-bounce">👾</div>
+          <div class="font-black text-lg text-orange-900">準備好挑戰 HWG1 單字小怪獸了嗎？</div>
+          <p class="text-xs sm:text-sm text-gray-600 font-medium max-w-md mx-auto">
+            答對英文單字三選一即可發動攻擊，打敗 5 滴血的小怪獸獲得 <b>+2 ⭐ 勝利獎勵</b>！
+          </p>
+          <button id="btn-start-battle" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-sky-500 text-white font-black text-base btn-pop">
+            ⚔️ 花費 5 ⭐ 開始對戰
+          </button>
+        </div>
+
+        <div id="battle-arena" class="hidden space-y-4">
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="p-3 rounded-2xl bg-orange-50 border-2 border-orange-200">
+              <div class="text-3xl mb-1" id="battle-player-icon">🐶</div>
+              <div class="font-black text-xs text-orange-800">我方 HP</div>
+              <div id="battle-player-hp" class="text-base mt-1">❤️❤️❤️</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-200">
+              <div class="text-3xl mb-1" id="battle-enemy-icon">👹</div>
+              <div class="font-black text-xs text-sky-800">小怪獸 HP</div>
+              <div id="battle-enemy-hp" class="text-base mt-1">❤️❤️❤️❤️❤️</div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border-2 border-orange-200 text-center space-y-3">
+            <div class="flex items-center justify-center gap-2">
+              <span id="battle-word-en" class="font-cute font-black text-3xl text-orange-700">apple</span>
+              <button id="btn-battle-speak" class="px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-bold btn-pop">🔊 發音</button>
+            </div>
+            <div class="text-xs font-bold text-gray-500">選出正確的中文意思發動攻擊！</div>
+            <div id="battle-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1"></div>
+            <div id="battle-feedback" class="text-sm font-black hidden pt-1"></div>
+          </div>
+        </div>
+
+        <div id="battle-result" class="hidden text-center py-8 px-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 space-y-3">
+          <div id="battle-result-icon" class="text-5xl">🏆</div>
+          <div id="battle-result-title" class="font-black text-xl text-emerald-800">勝利！</div>
+          <div id="battle-result-desc" class="text-xs sm:text-sm font-bold text-emerald-700"></div>
+          <div class="flex justify-center gap-2 pt-2">
+            <button id="btn-battle-again" class="px-6 py-2.5 rounded-2xl bg-orange-500 text-white font-bold text-sm btn-pop">🔄 再戰一場 (5⭐)</button>
+            <button id="btn-battle-back" class="px-5 py-2.5 rounded-2xl bg-white text-orange-700 border-2 border-orange-200 font-bold text-sm btn-pop">回大廳</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -343,9 +405,10 @@
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 px-3" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
     <div class="fun-card rounded-3xl flex justify-around py-2 px-1">
-      <button data-tab="home" class="nav-m-btn flex flex-col items-center px-4 py-1 rounded-2xl text-orange-600 font-bold text-[11px]"><span class="text-lg">🏝️</span>闖關</button>
-      <button data-tab="library" class="nav-m-btn flex flex-col items-center px-4 py-1 rounded-2xl text-gray-500 font-bold text-[11px]"><span class="text-lg">📚</span>課本</button>
-      <button data-tab="parent" class="nav-m-btn flex flex-col items-center px-4 py-1 rounded-2xl text-gray-500 font-bold text-[11px]"><span class="text-lg">📋</span>紀錄</button>
+      <button data-tab="home" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-orange-600 font-bold text-[11px]"><span class="text-lg">🏝️</span>闖關</button>
+      <button data-tab="battle" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-gray-500 font-bold text-[11px]"><span class="text-lg">⚔️</span>對戰</button>
+      <button data-tab="library" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-gray-500 font-bold text-[11px]"><span class="text-lg">📚</span>課本</button>
+      <button data-tab="parent" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-gray-500 font-bold text-[11px]"><span class="text-lg">📋</span>紀錄</button>
     </div>
   </nav>
 
@@ -389,8 +452,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: 'What is the second friend’s name?', options: ['Rocky', 'Apple', 'Duck'], ans: 'Rocky' }
       ],
       listening: [
-        { say: "Hi, I'm Edison.", q: '對方叫什麼名字？', options: ['Edison', 'Rocky', 'Abu'], ans: 'Edison' },
-        { say: 'Three bananas.', q: '聽到幾個？', options: ['2 個', '3 個', '5 個'], ans: '3 個' }
+        { say: "Hi, I'm Edison.", q: "What's his name?", options: ['Edison', 'Rocky', 'Abu'], ans: 'Edison' },
+        { say: 'Three bananas.', q: 'How many bananas?', options: ['2', '3', '5'], ans: '3' }
       ]
     },
     u1: {
@@ -415,7 +478,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: "What's your name? ___ Teddy.", options: ["I'm", 'Fine', 'Good'], ans: "I'm", hint: '回答名字用 I’m Teddy.' },
         { q: "How are you? ___.", options: ["I'm fine.", 'My name is Mia.', 'Hello, Rocky.'], ans: "I'm fine.", hint: '問「你好嗎？」要回答 I’m fine.' },
         { q: 'Are you OK, Abu? ___', options: ["I'm OK.", "I'm jet.", 'A goat.'], ans: "I'm OK.", hint: '回答 OK 喔！' },
-        { q: '名字第一個字母要？', options: ['大寫', '小寫'], ans: '大寫', hint: '排頭大、名字大、I 最大！' }
+        { q: '名字第一個字母要？', options: ['大寫', '小寫', '不用寫'], ans: '大寫', hint: '排頭大、名字大、I 最大！' }
       ],
       readingTitle: 'Unit 1 Story: A-TEAM!',
       story: "Hi, Edison! Are you OK? I'm fine. Hi! My name is Amber. What's your name? I'm Rocky. My name is Mia. Hello, Rocky. Hello, Abu! I'm Teddy. How are you? I'm fine. Abu, Teddy, Edison, Amber, Mia, and Rocky! A-TEAM!",
@@ -424,8 +487,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: 'How is Teddy?', options: ['Fine', 'Sad', 'Ink'], ans: 'Fine' }
       ],
       listening: [
-        { say: 'My name is Amber.', q: '對方叫什麼名字？', options: ['Amber', 'Teddy', 'Mia'], ans: 'Amber' },
-        { say: "I'm good.", q: '對方現在感覺如何？', options: ['很好', '很餓', '生氣'], ans: '很好' }
+        { say: 'My name is Amber.', q: "What's her name?", options: ['Amber', 'Teddy', 'Mia'], ans: 'Amber' },
+        { say: "I'm good.", q: 'How is she?', options: ['Good', 'Hungry', 'Angry'], ans: 'Good' }
       ]
     },
     u2: {
@@ -464,8 +527,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: 'How old is Rocky?', options: ['Six', 'Eight', 'Ten'], ans: 'Eight' }
       ],
       listening: [
-        { say: "I'm ten years old.", q: '他幾歲？', options: ['8 歲', '9 歲', '10 歲'], ans: '10 歲' },
-        { say: "You're welcome.", q: '聽到 Thank you 應該怎麼回？', options: ["You're welcome.", 'How old are you?', 'Line up!'], ans: "You're welcome." }
+        { say: "I'm ten years old.", q: 'How old is he?', options: ['8', '9', '10'], ans: '10' },
+        { say: "You're welcome.", q: 'What does he say?', options: ["You're welcome.", 'How old are you?', 'Line up!'], ans: "You're welcome." }
       ]
     },
     r1: {
@@ -490,10 +553,10 @@ document.addEventListener('DOMContentLoaded', () => {
       story: "Hello! How are you? I'm fine. My name is Leo. I'm five years old. Thank you! You're welcome!",
       questions: [
         { q: 'How old is Leo?', options: ['Four', 'Five', 'Seven'], ans: 'Five' },
-        { q: 'Is Leo fine?', options: ['Yes', 'No'], ans: 'Yes' }
+        { q: 'Is Leo fine?', options: ['Yes', 'No', 'Eight'], ans: 'Yes' }
       ],
       listening: [
-        { say: "What's your name? I'm Emma.", q: '她叫什麼名字？', options: ['Emma', 'Leo', 'Rocky'], ans: 'Emma' }
+        { say: "What's your name? I'm Emma.", q: "What's her name?", options: ['Emma', 'Leo', 'Rocky'], ans: 'Emma' }
       ]
     },
     u3: {
@@ -511,8 +574,8 @@ document.addEventListener('DOMContentLoaded', () => {
       grammarTitle: "Unit 3: What's this / that? It's a / an...",
       grammarTip: '母音開頭（a, e, i, o, u）要加 an，所以是 an eraser！',
       grammar: [
-        { q: "What's this? It's ___ eraser.", options: ['an', 'a'], ans: 'an', hint: 'eraser 是 e 開頭，要加 an！' },
-        { q: "What's that? It's ___ ruler.", options: ['a', 'an'], ans: 'a', hint: 'ruler 前面加 a。' },
+        { q: "What's this? It's ___ eraser.", options: ['an', 'a', 'is'], ans: 'an', hint: 'eraser 是 e 開頭，要加 an！' },
+        { q: "What's that? It's ___ ruler.", options: ['a', 'an', 'am'], ans: 'a', hint: 'ruler 前面加 a。' },
         { q: "What's this? It's a ___.", options: ['pencil', 'fine', 'ten'], ans: 'pencil', hint: '文具用品是 pencil。' }
       ],
       readingTitle: 'Unit 3 文具對話',
@@ -522,8 +585,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: 'What is "this"?', options: ['A marker', 'A book', 'A dog'], ans: 'A marker' }
       ],
       listening: [
-        { say: "It's an eraser.", q: '聽到哪一個文具？', options: ['橡皮擦', '尺', '原子筆'], ans: '橡皮擦' },
-        { say: "It's a book.", q: '聽到哪一個文具？', options: ['書本', '鉛筆', '彩色筆'], ans: '書本' }
+        { say: "It's an eraser.", q: 'What is it?', options: ['An eraser', 'A ruler', 'A pen'], ans: 'An eraser' },
+        { say: "It's a book.", q: 'What is it?', options: ['A book', 'A pencil', 'A marker'], ans: 'A book' }
       ]
     },
     u4: {
@@ -551,8 +614,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: 'What color is the dog?', options: ['Black and white', 'Red', 'Yellow'], ans: 'Black and white' }
       ],
       listening: [
-        { say: "It's green.", q: '是什麼顏色？', options: ['綠色', '紅色', '藍色'], ans: '綠色' },
-        { say: "It's white.", q: '是什麼顏色？', options: ['白色', '黑色', '黃色'], ans: '白色' }
+        { say: "It's green.", q: 'What color is it?', options: ['Green', 'Red', 'Blue'], ans: 'Green' },
+        { say: "It's white.", q: 'What color is it?', options: ['White', 'Black', 'Yellow'], ans: 'White' }
       ]
     },
     r2: {
@@ -579,7 +642,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: 'What color is the eraser?', options: ['Green', 'White', 'Blue'], ans: 'Green' }
       ],
       listening: [
-        { say: "It's a ruler. It's white.", q: '這把尺是什麼顏色？', options: ['白色', '藍色', '綠色'], ans: '白色' }
+        { say: "It's a ruler. It's white.", q: 'What color is the ruler?', options: ['White', 'Blue', 'Green'], ans: 'White' }
       ]
     }
   };
@@ -654,7 +717,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getUnitProg(u = currentUnit) {
-    if (!state.stageProgress[u]) state.stageProgress[u] = { vocabCards: [], vocabListen: [], vocabSpell: [], grammar: [], reading: [], listening: [] };
+    if (!state.stageProgress[u]) state.stageProgress[u] = { vocabCards: [], vocabListen: [], vocabQuiz: [], vocabSpell: [], grammar: [], reading: [], listening: [] };
+    if (!Array.isArray(state.stageProgress[u].vocabQuiz)) state.stageProgress[u].vocabQuiz = [];
     return state.stageProgress[u];
   }
   function getUnitWrong(u = currentUnit) {
@@ -741,7 +805,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const rPts = document.getElementById('record-total-points');
     const rMis = document.getElementById('record-mistakes-count');
     const rDone = document.getElementById('record-completed-stages');
+    const bPts = document.getElementById('battle-points-text');
     if (rPts) rPts.textContent = `${state.points} ⭐`;
+    if (bPts) bPts.textContent = state.points;
     if (rMis) rMis.textContent = state.mistakes.length;
     if (rDone) {
       let tot = 0;
@@ -752,15 +818,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function switchTab(tab) {
     stopSpeech();
-    ['home', 'library', 'parent'].forEach(id => document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tab));
+    ['home', 'battle', 'library', 'parent'].forEach(id => document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tab));
     document.querySelectorAll('.nav-btn').forEach(b => {
       const act = b.dataset.tab === tab;
       b.className = `nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop ${act ? 'bg-orange-500 text-white' : 'bg-white text-orange-700'}`;
     });
     document.querySelectorAll('.nav-m-btn').forEach(b => {
       const act = b.dataset.tab === tab;
-      b.className = `nav-m-btn flex flex-col items-center px-4 py-1 rounded-2xl font-bold text-[11px] ${act ? 'text-orange-600' : 'text-gray-500'}`;
+      b.className = `nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl font-bold text-[11px] ${act ? 'text-orange-600' : 'text-gray-500'}`;
     });
+    if (tab === 'battle') updateHeader();
     if (tab === 'library') renderLibrary();
     if (tab === 'parent') updateHeader();
   }
@@ -802,7 +869,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function getCounts(unit, st) {
     const u = UNITS[unit], p = getUnitProg(unit);
-    if (st === 'vocab') return { done: p.vocabCards.length + p.vocabListen.length + p.vocabSpell.length, total: u.vocab.length * 3, label: `翻卡 ${p.vocabCards.length}/${u.vocab.length}・聽音 ${p.vocabListen.length}/${u.vocab.length}・拼字 ${p.vocabSpell.length}/${u.vocab.length}` };
+    if (st === 'vocab') return { done: p.vocabCards.length + p.vocabListen.length + p.vocabQuiz.length, total: u.vocab.length * 3, label: `翻卡 ${p.vocabCards.length}/${u.vocab.length}・聽音 ${p.vocabListen.length}/${u.vocab.length}・測驗 ${p.vocabQuiz.length}/${u.vocab.length}` };
     if (st === 'grammar') return { done: p.grammar.length, total: u.grammar.length, label: `已完成 ${p.grammar.length} / ${u.grammar.length} 題` };
     if (st === 'reading') return { done: p.reading.length + p.listening.length, total: u.questions.length + u.listening.length, label: `閱讀 ${p.reading.length}/${u.questions.length}・聽力 ${p.listening.length}/${u.listening.length}` };
     return { done: state.mistakes.length === 0 ? 1 : 0, total: 1, label: state.mistakes.length === 0 ? '錯題清空！' : `剩餘 ${state.mistakes.length} 隻` };
@@ -826,7 +893,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function recordProg(k, i) {
     const p = getUnitProg(currentUnit);
     if (!p[k].includes(i)) { p[k].push(i); saveState(); }
-    const map = { vocabCards: 'vocab', vocabListen: 'vocab', vocabSpell: 'vocab', grammar: 'grammar', reading: 'reading', listening: 'reading' };
+    const map = { vocabCards: 'vocab', vocabListen: 'vocab', vocabQuiz: 'vocab', grammar: 'grammar', reading: 'reading', listening: 'reading' };
     checkAuto(map[k]);
   }
 
@@ -842,7 +909,8 @@ document.addEventListener('DOMContentLoaded', () => {
       [
         { id: 'cards', label: `🃏 翻翻卡 (${p.vocabCards.length}/${u.vocab.length})`, cls: 'bg-orange-500 text-white' },
         { id: 'listen', label: `🎧 聽音辨字 (${p.vocabListen.length}/${u.vocab.length})`, cls: 'bg-sky-500 text-white' },
-        { id: 'spell', label: `✍️ 拼字挑戰 (${p.vocabSpell.length}/${u.vocab.length})`, cls: 'bg-amber-500 text-white' }
+        { id: 'quiz', label: `📝 單字測驗 (${p.vocabQuiz.length}/${u.vocab.length})`, cls: 'bg-emerald-500 text-white' },
+        { id: 'spell', label: `🔥 拼字挑戰 (${p.vocabSpell.length}/${u.vocab.length})・不計過關`, cls: 'bg-amber-500 text-white' }
       ].forEach(m => {
         const b = document.createElement('button');
         b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold btn-pop ${vocabMode === m.id ? m.cls : 'bg-orange-50 text-orange-700'}`;
@@ -893,7 +961,29 @@ document.addEventListener('DOMContentLoaded', () => {
           });
           box.appendChild(card);
         });
+      } else if (vocabMode === 'quiz') {
+        u.vocab.forEach((w, i) => {
+          const others = u.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 2);
+          const opts = [w.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
+          const card = document.createElement('div');
+          card.className = 'mb-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200';
+          card.innerHTML = `<div class="flex justify-between mb-2"><span class="font-bold text-sm text-emerald-800">${w.icon} ${i + 1}. <span class="font-cute text-base text-orange-700">${w.en}</span> 是什麼意思？ ${p.vocabQuiz.includes(i) ? '✅' : ''}</span><button class="play-w px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold btn-pop">🔊 發音</button></div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          card.querySelector('.play-w').addEventListener('click', () => speak(w.en));
+          const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
+          opts.forEach(o => {
+            const b = document.createElement('button');
+            b.className = 'px-4 py-1.5 rounded-xl bg-white border border-emerald-200 text-sm font-bold btn-pop';
+            b.textContent = o;
+            b.addEventListener('click', () => handleMCQ(o === w.zh, fb, 'vocabQuiz', i, 'vocab', `單字測驗：${w.en}`, w.zh, '看英文選中文'));
+            optsEl.appendChild(b);
+          });
+          box.appendChild(card);
+        });
       } else {
+        const challengeTip = document.createElement('div');
+        challengeTip.className = 'mb-3 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800';
+        challengeTip.textContent = '🔥 拼字挑戰為自由練習區，不列入過關條件，拼對一樣可以拿 +1 ⭐ 積點！';
+        box.appendChild(challengeTip);
         u.vocab.forEach((w, i) => {
           const card = document.createElement('div');
           card.className = 'mb-3 p-4 rounded-2xl bg-orange-50 border border-orange-200';
@@ -1068,6 +1158,115 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==================== WIRE EVENTS ====================
+  // Battle Mini-Game (花費 5 ⭐ 兌換遊玩，三選一)
+  const BATTLE_COST = 5;
+  const ENEMIES = ['👹', '👻', '🐉', '🦖', '🧛', '🤖'];
+  let bPlayerHp = 3, bEnemyHp = 5, bCurrentWord = null;
+
+  function getAllVocabPool() {
+    const pool = [];
+    Object.values(UNITS).forEach(u => {
+      (u.vocab || []).forEach(v => pool.push(v));
+    });
+    return pool;
+  }
+
+  function updateBattleHpUI() {
+    document.getElementById('battle-player-hp').textContent = '❤️'.repeat(Math.max(0, bPlayerHp)) + '🖤'.repeat(Math.max(0, 3 - bPlayerHp));
+    document.getElementById('battle-enemy-hp').textContent = '❤️'.repeat(Math.max(0, bEnemyHp)) + '🖤'.repeat(Math.max(0, 5 - bEnemyHp));
+  }
+
+  function nextBattleQuestion() {
+    const pool = getAllVocabPool();
+    bCurrentWord = pool[Math.floor(Math.random() * pool.length)];
+    const others = pool.filter(x => x.en !== bCurrentWord.en && x.zh !== bCurrentWord.zh).sort(() => 0.5 - Math.random()).slice(0, 2);
+    const opts = [bCurrentWord.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
+
+    document.getElementById('battle-word-en').textContent = bCurrentWord.en;
+    const optsEl = document.getElementById('battle-options');
+    const fb = document.getElementById('battle-feedback');
+    optsEl.innerHTML = '';
+    fb.classList.add('hidden');
+
+    opts.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'px-4 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 border-2 border-orange-200 text-sm font-bold text-orange-900 btn-pop';
+      btn.textContent = o;
+      btn.addEventListener('click', () => {
+        if (bPlayerHp <= 0 || bEnemyHp <= 0) return;
+        fb.classList.remove('hidden');
+        if (o === bCurrentWord.zh) {
+          bEnemyHp--;
+          playTone('correct');
+          fb.textContent = '💥 答對了！成功攻擊小怪獸！';
+          fb.className = 'text-sm font-black pt-1 text-emerald-600';
+        } else {
+          bPlayerHp--;
+          playTone('wrong');
+          fb.textContent = `💔 答錯了！正確答案是「${bCurrentWord.zh}」，小怪獸反擊了！`;
+          fb.className = 'text-sm font-black pt-1 text-rose-500';
+        }
+        updateBattleHpUI();
+        if (bEnemyHp <= 0) {
+          setTimeout(() => endBattle(true), 600);
+        } else if (bPlayerHp <= 0) {
+          setTimeout(() => endBattle(false), 600);
+        } else {
+          setTimeout(nextBattleQuestion, 850);
+        }
+      });
+      optsEl.appendChild(btn);
+    });
+  }
+
+  function endBattle(win) {
+    document.getElementById('battle-arena').classList.add('hidden');
+    document.getElementById('battle-result').classList.remove('hidden');
+    if (win) {
+      state.points += 2;
+      saveState();
+      launchConfetti();
+      document.getElementById('battle-result-icon').textContent = '🏆';
+      document.getElementById('battle-result-title').textContent = '恭喜勝利！打敗小怪獸了！';
+      document.getElementById('battle-result-desc').textContent = '獲得勝利獎勵 +2 ⭐ 積點！';
+    } else {
+      document.getElementById('battle-result-icon').textContent = '💪';
+      document.getElementById('battle-result-title').textContent = '差一點就贏了！';
+      document.getElementById('battle-result-desc').textContent = '多去單字區練習，再來挑戰小怪獸吧！';
+    }
+  }
+
+  function startBattle() {
+    if (state.points < BATTLE_COST) {
+      playTone('wrong');
+      return showToast(`積點不足！需要 ${BATTLE_COST} ⭐ 才能兌換對戰喔`, '⚠️');
+    }
+    state.points -= BATTLE_COST;
+    saveState();
+    bPlayerHp = 3;
+    bEnemyHp = 5;
+    document.getElementById('battle-player-icon').textContent = state.avatar || '🐶';
+    document.getElementById('battle-enemy-icon').textContent = ENEMIES[Math.floor(Math.random() * ENEMIES.length)];
+    document.getElementById('battle-lobby').classList.add('hidden');
+    document.getElementById('battle-result').classList.add('hidden');
+    document.getElementById('battle-arena').classList.remove('hidden');
+    updateBattleHpUI();
+    playTone('click');
+    showToast(`已兌換入場！消耗 ${BATTLE_COST} ⭐`, '⚔️');
+    nextBattleQuestion();
+  }
+
+  document.getElementById('btn-start-battle').addEventListener('click', startBattle);
+  document.getElementById('btn-battle-again').addEventListener('click', startBattle);
+  document.getElementById('btn-battle-back').addEventListener('click', () => {
+    document.getElementById('battle-result').classList.add('hidden');
+    document.getElementById('battle-arena').classList.add('hidden');
+    document.getElementById('battle-lobby').classList.remove('hidden');
+  });
+  document.getElementById('btn-battle-speak').addEventListener('click', () => {
+    if (bCurrentWord) speak(bCurrentWord.en);
+  });
+
   document.querySelectorAll('.nav-btn, .nav-m-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
   document.querySelectorAll('.stage-btn').forEach(btn => {
     btn.addEventListener('click', () => {
