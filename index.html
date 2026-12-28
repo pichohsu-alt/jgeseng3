@@ -6,25 +6,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="小五英文奇幻島" />
-  <meta name="theme-color" content="#ccfbf1" />
-  <title>小五英文奇幻島 🫧</title>
+  <meta name="apple-mobile-web-app-title" content="小三英文快樂島" />
+  <meta name="theme-color" content="#ffedd5" />
+  <title>小三英文快樂島 🍊</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Noto Sans TC', 'Fredoka', sans-serif;
-      background: linear-gradient(145deg, #f0fdfa 0%, #ccfbf1 38%, #fef3c7 75%, #ffe4e6 100%);
+      background: linear-gradient(145deg, #fff7ed 0%, #ffedd5 40%, #e0f2fe 100%);
       min-height: 100vh;
-      color: #134e4a;
+      color: #431407;
       overflow-x: hidden;
     }
     .font-cute { font-family: 'Fredoka', 'Noto Sans TC', sans-serif; }
-    .ww-card {
+    .fun-card {
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
-      border: 3px solid #99f6e4;
-      box-shadow: 0 10px 24px -6px rgba(13, 148, 136, 0.16), 0 4px 10px -2px rgba(244, 63, 94, 0.08);
+      border: 3px solid #fed7aa;
+      box-shadow: 0 10px 24px -6px rgba(249, 115, 22, 0.18), 0 4px 10px -2px rgba(14, 165, 233, 0.12);
     }
     .btn-pop {
       transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -34,8 +34,8 @@
     .btn-pop:active:not(:disabled) { transform: translateY(2px) scale(0.98); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08); }
     .stage-active {
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.28);
-      border-color: #0d9488 !important;
+      box-shadow: 0 8px 18px rgba(249, 115, 22, 0.3);
+      border-color: #f97316 !important;
     }
     .flip-wrap { perspective: 1000px; }
     .flip-inner {
@@ -72,109 +72,109 @@
 <body class="pb-24 md:pb-10">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-3 rounded-full ww-card border-teal-300 text-teal-800 font-bold text-sm sm:text-base flex items-center gap-2 shadow-xl animate-pop">
-    <span id="toast-icon">🫧</span>
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-3 rounded-full fun-card border-orange-300 text-orange-700 font-bold text-sm sm:text-base flex items-center gap-2 shadow-xl animate-pop">
+    <span id="toast-icon">🍊</span>
     <span id="toast-msg"></span>
   </div>
 
   <!-- Avatar Selector Modal -->
   <div id="avatar-modal" class="fixed inset-0 z-[110] hidden bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="ww-card rounded-3xl p-6 max-w-sm w-full text-center animate-pop">
-      <h3 class="font-black text-lg text-teal-800 mb-3">選擇你的怪獸小夥伴</h3>
+    <div class="fun-card rounded-3xl p-6 max-w-sm w-full text-center animate-pop">
+      <h3 class="font-black text-lg text-orange-700 mb-3">選擇你的小夥伴頭像</h3>
       <div id="avatar-options" class="grid grid-cols-4 gap-3 mb-4"></div>
-      <button id="btn-close-avatar" class="px-6 py-2 rounded-full bg-teal-600 text-white font-bold text-sm btn-pop">關閉</button>
+      <button id="btn-close-avatar" class="px-6 py-2 rounded-full bg-orange-500 text-white font-bold text-sm btn-pop">關閉</button>
     </div>
   </div>
 
   <!-- Student Name & Email Bind Modal -->
   <div id="email-modal" class="fixed inset-0 z-[115] hidden bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="ww-card rounded-3xl p-6 max-w-sm w-full animate-pop space-y-4">
+    <div class="fun-card rounded-3xl p-6 max-w-sm w-full animate-pop space-y-4">
       <div class="text-center">
         <div class="text-4xl mb-1">📧</div>
-        <h3 class="font-black text-lg text-teal-800">綁定學生姓名與 Email</h3>
-        <p class="text-xs text-gray-600 font-medium mt-1">輸入姓名與 Email 後，學習進度與 ⭐ 積點都會專屬保存，換電腦或 iPad 也不會重來！</p>
+        <h3 class="font-black text-lg text-orange-700">綁定姓名與 Email</h3>
+        <p class="text-xs text-gray-600 font-medium mt-1">輸入姓名與 Email 後，學習進度與 ⭐ 積點都會專屬保存！</p>
       </div>
-      <div id="email-current-status" class="hidden p-3 rounded-2xl bg-teal-50 border border-teal-200 text-xs font-bold text-teal-700 text-center"></div>
+      <div id="email-current-status" class="hidden p-3 rounded-2xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-700 text-center"></div>
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-teal-800 mb-1">學生姓名</label>
-          <input id="student-name-input" type="text" placeholder="例如：陳小安" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-teal-200 bg-white text-sm font-bold outline-none focus:border-rose-400">
+          <label class="block text-xs font-bold text-orange-700 mb-1">學生姓名</label>
+          <input id="student-name-input" type="text" placeholder="例如：林小寶" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-orange-200 bg-white text-sm font-bold outline-none focus:border-sky-400">
         </div>
         <div>
-          <label class="block text-xs font-bold text-teal-800 mb-1">學生或家長的 Email</label>
-          <input id="email-bind-input" type="email" placeholder="例如：kid5@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-teal-200 bg-white text-sm font-bold outline-none focus:border-rose-400">
+          <label class="block text-xs font-bold text-orange-700 mb-1">學生或家長的 Email</label>
+          <input id="email-bind-input" type="email" placeholder="例如：kid3@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-orange-200 bg-white text-sm font-bold outline-none focus:border-sky-400">
         </div>
       </div>
       <div class="flex gap-2">
         <button id="btn-unbind-email" class="hidden px-4 py-2 rounded-2xl bg-gray-100 text-gray-600 font-bold text-xs btn-pop">登出</button>
         <button id="btn-cancel-email" class="flex-1 py-2 rounded-2xl bg-gray-100 text-gray-600 font-bold text-sm btn-pop">取消</button>
-        <button id="btn-confirm-email" class="flex-1 py-2 rounded-2xl bg-gradient-to-r from-teal-500 to-rose-400 text-white font-bold text-sm btn-pop">綁定並載入</button>
+        <button id="btn-confirm-email" class="flex-1 py-2 rounded-2xl bg-gradient-to-r from-orange-400 to-sky-500 text-white font-bold text-sm btn-pop">綁定並載入</button>
       </div>
     </div>
   </div>
 
   <!-- Install App Guide Modal -->
   <div id="install-modal" class="fixed inset-0 z-[116] hidden bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="ww-card rounded-3xl p-6 max-w-sm w-full animate-pop space-y-4">
+    <div class="fun-card rounded-3xl p-6 max-w-sm w-full animate-pop space-y-4">
       <div class="text-center">
         <div class="text-4xl mb-1">📱</div>
-        <h3 class="font-black text-lg text-teal-800">加入手機 / iPad 主畫面</h3>
+        <h3 class="font-black text-lg text-orange-700">加入手機 / iPad 主畫面</h3>
         <p class="text-xs text-gray-600 font-medium mt-1">加入桌面後，點圖示就能全螢幕學英文！</p>
       </div>
       <div class="space-y-2.5 text-xs font-medium text-gray-700">
-        <div class="p-3 rounded-2xl bg-teal-50 border border-teal-200">
-          <div class="font-black text-teal-800 mb-1">🍎 iPad / iPhone（Safari）</div>
+        <div class="p-3 rounded-2xl bg-orange-50 border border-orange-200">
+          <div class="font-black text-orange-700 mb-1">🍎 iPad / iPhone（Safari）</div>
           <ol class="list-decimal list-inside space-y-1">
             <li>用 <b>Safari</b> 開啟本網頁</li>
             <li>點「<b>分享 ⬆️</b>」→「<b>加入主畫面 ➕</b>」</li>
           </ol>
         </div>
-        <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200">
-          <div class="font-black text-rose-700 mb-1">🤖 Android（Chrome）</div>
+        <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200">
+          <div class="font-black text-sky-700 mb-1">🤖 Android（Chrome）</div>
           <ol class="list-decimal list-inside space-y-1">
             <li>用 <b>Chrome</b> 開啟本網頁</li>
             <li>點右上角「<b>⋮</b>」→「<b>加到主畫面</b>」</li>
           </ol>
         </div>
       </div>
-      <button id="btn-close-install" class="w-full py-2.5 rounded-2xl bg-teal-600 text-white font-bold text-sm btn-pop">我知道了 ✨</button>
+      <button id="btn-close-install" class="w-full py-2.5 rounded-2xl bg-orange-500 text-white font-bold text-sm btn-pop">我知道了 ✨</button>
     </div>
   </div>
 
-  <!-- Top Header (WW5 薄荷綠 × 杏桃黃 × 櫻花粉) -->
+  <!-- Top Header (HWG1 亮橘色 × 天空藍風格) -->
   <header class="sticky top-0 z-40 px-3 pt-3 sm:px-6">
-    <div class="max-w-5xl mx-auto ww-card rounded-3xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-5xl mx-auto fun-card rounded-3xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <button id="btn-open-avatar" class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-teal-200 to-rose-200 flex items-center justify-center text-3xl shadow-inner btn-pop border-2 border-white" title="更換頭像">
-          <span id="user-avatar">👾</span>
-          <span id="user-level-badge" class="absolute -bottom-1 -right-1 bg-amber-300 text-xs font-black rounded-full w-5 h-5 flex items-center justify-center border border-white text-teal-900">1</span>
+        <button id="btn-open-avatar" class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-orange-200 to-sky-200 flex items-center justify-center text-3xl shadow-inner btn-pop border-2 border-white" title="更換頭像">
+          <span id="user-avatar">🐶</span>
+          <span id="user-level-badge" class="absolute -bottom-1 -right-1 bg-yellow-300 text-xs font-black rounded-full w-5 h-5 flex items-center justify-center border border-white text-orange-900">1</span>
         </button>
         <div>
           <div class="flex items-center gap-1.5">
-            <h1 class="font-black text-base sm:text-lg text-teal-800 leading-tight">小五英文奇幻島</h1>
-            <span id="user-title" class="text-xs px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold hidden sm:inline">Boka 小隊長</span>
+            <h1 class="font-black text-base sm:text-lg text-orange-700 leading-tight">小三英文快樂島</h1>
+            <span id="user-title" class="text-xs px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 font-bold hidden sm:inline">ABC 小勇士</span>
           </div>
           <div class="flex items-center gap-2 mt-0.5 text-xs font-bold text-gray-500">
-            <span id="streak-badge" class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">🔥 連續 1 天</span>
-            <span class="hidden sm:inline text-teal-600">Wonder World 5 課本進度</span>
+            <span id="streak-badge" class="bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">🔥 連續 1 天</span>
+            <span class="hidden sm:inline text-sky-600">Here We Go 1 課本進度</span>
           </div>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-        <div id="combo-badge" class="hidden items-center gap-1 bg-gradient-to-r from-teal-500 to-rose-400 text-white px-3 py-1 rounded-full font-black text-xs shadow-md">
+        <div id="combo-badge" class="hidden items-center gap-1 bg-gradient-to-r from-orange-400 to-amber-500 text-white px-3 py-1 rounded-full font-black text-xs shadow-md">
           <span>🔥</span><span id="combo-count">0</span> 連擊
         </div>
-        <button id="btn-open-email" class="flex items-center gap-1 bg-rose-100 hover:bg-rose-200 px-3 py-1.5 rounded-full border-2 border-rose-200 font-bold text-rose-700 text-xs sm:text-sm btn-pop">
+        <button id="btn-open-email" class="flex items-center gap-1 bg-sky-100 hover:bg-sky-200 px-3 py-1.5 rounded-full border-2 border-sky-200 font-bold text-sky-700 text-xs sm:text-sm btn-pop">
           <span>📧</span><span id="email-badge-text">登入 / 綁定</span>
         </button>
-        <button id="btn-open-install" class="flex items-center gap-1 bg-teal-100 hover:bg-teal-200 px-3 py-1.5 rounded-full border-2 border-teal-200 font-bold text-teal-700 text-xs sm:text-sm btn-pop">
+        <button id="btn-open-install" class="flex items-center gap-1 bg-orange-100 hover:bg-orange-200 px-3 py-1.5 rounded-full border-2 border-orange-200 font-bold text-orange-700 text-xs sm:text-sm btn-pop">
           <span>📱</span><span class="hidden sm:inline">安裝 App</span>
         </button>
-        <div class="flex items-center gap-1 bg-amber-100 px-3 py-1.5 rounded-full border-2 border-amber-300 font-black text-amber-700 text-sm">
+        <div class="flex items-center gap-1 bg-yellow-100 px-3 py-1.5 rounded-full border-2 border-yellow-300 font-black text-amber-700 text-sm">
           <span>⭐</span><span id="stat-points">0</span> 積點
         </div>
-        <button id="btn-speed" class="flex items-center gap-1 bg-white hover:bg-teal-50 px-3 py-1.5 rounded-full border-2 border-teal-200 font-bold text-teal-700 text-xs sm:text-sm btn-pop">
+        <button id="btn-speed" class="flex items-center gap-1 bg-white hover:bg-orange-50 px-3 py-1.5 rounded-full border-2 border-orange-200 font-bold text-orange-600 text-xs sm:text-sm btn-pop">
           <span>🔊</span><span id="speed-label">正常</span>
         </button>
       </div>
@@ -183,10 +183,10 @@
 
   <!-- Desktop Navigation -->
   <nav class="max-w-5xl mx-auto px-3 sm:px-6 mt-4 hidden md:flex items-center gap-2">
-    <button data-tab="home" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop bg-teal-600 text-white">🏝️ 單元闖關</button>
-    <button data-tab="battle" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop bg-white text-teal-800">⚔️ 單字對戰</button>
-    <button data-tab="library" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop bg-white text-teal-800">📚 課本匯入區</button>
-    <button data-tab="parent" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop bg-white text-teal-800">📋 學習紀錄</button>
+    <button data-tab="home" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop bg-orange-500 text-white">🏝️ 單元闖關</button>
+    <button data-tab="battle" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop bg-white text-orange-700">⚔️ 單字對戰</button>
+    <button data-tab="library" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-orange-700">📚 課本匯入區</button>
+    <button data-tab="parent" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop bg-white text-orange-700">📋 學習紀錄</button>
   </nav>
 
   <!-- Main Content -->
@@ -194,47 +194,47 @@
 
     <!-- TAB: HOME -->
     <section id="tab-home" class="space-y-4">
-      <div class="ww-card rounded-3xl p-4">
+      <div class="fun-card rounded-3xl p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="font-black text-teal-800 flex items-center gap-2 text-base sm:text-lg">
-            <span>🫧</span> Wonder World 5（國小五年級課本）
+          <h2 class="font-black text-orange-700 flex items-center gap-2 text-base sm:text-lg">
+            <span>🍊</span> Here We Go 1（國小三年級課本）
           </h2>
-          <span class="text-xs font-bold bg-rose-100 text-rose-700 px-3 py-1 rounded-full">一次答對就加 ⭐ 積點</span>
+          <span class="text-xs font-bold bg-sky-100 text-sky-700 px-3 py-1 rounded-full">一次答對就加 ⭐ 積點</span>
         </div>
         <div id="unit-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
-      <div class="ww-card rounded-3xl p-4 sm:p-6">
+      <div class="fun-card rounded-3xl p-4 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h3 id="current-unit-title" class="font-black text-lg sm:text-xl text-teal-700">WW5 Get Ready</h3>
+            <h3 id="current-unit-title" class="font-black text-lg sm:text-xl text-orange-600">HWG1 Starter</h3>
             <p id="current-unit-subtitle" class="text-xs sm:text-sm text-gray-500 font-medium">點選下方關卡按鈕就自動捲動到題目區！</p>
           </div>
           <div class="text-right">
-            <span class="text-xs font-bold text-rose-700">本單元通關：<span id="unit-progress-text">0/4</span></span>
-            <div class="w-36 sm:w-44 h-3 bg-teal-100 rounded-full overflow-hidden mt-1 border border-teal-200">
-              <div id="unit-progress-bar" class="h-full bg-gradient-to-r from-teal-400 to-rose-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            <span class="text-xs font-bold text-sky-700">本單元通關：<span id="unit-progress-text">0/4</span></span>
+            <div class="w-36 sm:w-44 h-3 bg-orange-100 rounded-full overflow-hidden mt-1 border border-orange-200">
+              <div id="unit-progress-bar" class="h-full bg-gradient-to-r from-orange-400 to-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
-          <button data-stage="vocab" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-pop bg-teal-50 border-teal-200">
+          <button data-stage="vocab" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-pop bg-orange-50 border-orange-200">
             <div class="flex justify-between items-start">
               <span class="text-2xl sm:text-3xl">🔤</span>
-              <span id="done-vocab" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-white text-teal-700">單字</span>
+              <span id="done-vocab" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-white text-orange-600">單字</span>
             </div>
-            <div class="font-black text-teal-900 mt-2 text-sm sm:text-base">課本單字區</div>
-            <div class="text-[11px] text-teal-600 font-medium mt-0.5">翻卡・聽音・拼字</div>
+            <div class="font-black text-orange-800 mt-2 text-sm sm:text-base">字母與單字</div>
+            <div class="text-[11px] text-orange-600 font-medium mt-0.5">翻卡・聽音・拼字</div>
           </button>
 
-          <button data-stage="grammar" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-pop bg-rose-50 border-rose-200">
+          <button data-stage="grammar" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-pop bg-sky-50 border-sky-200">
             <div class="flex justify-between items-start">
-              <span class="text-2xl sm:text-3xl">✏️</span>
-              <span id="done-grammar" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-white text-rose-600">句型</span>
+              <span class="text-2xl sm:text-3xl">💬</span>
+              <span id="done-grammar" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-white text-sky-600">句型</span>
             </div>
-            <div class="font-black text-rose-800 mt-2 text-sm sm:text-base">句型與文法</div>
-            <div class="text-[11px] text-rose-600 font-medium mt-0.5">選擇・所有格・動詞</div>
+            <div class="font-black text-sky-800 mt-2 text-sm sm:text-base">打招呼句型</div>
+            <div class="text-[11px] text-sky-600 font-medium mt-0.5">選擇・排句子</div>
           </button>
 
           <button data-stage="reading" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-pop bg-amber-50 border-amber-200">
@@ -242,8 +242,8 @@
               <span class="text-2xl sm:text-3xl">📖</span>
               <span id="done-reading" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-white text-amber-600">故事</span>
             </div>
-            <div class="font-black text-amber-900 mt-2 text-sm sm:text-base">課文與聽力</div>
-            <div class="text-[11px] text-amber-700 font-medium mt-0.5">朗讀・聽力挑戰</div>
+            <div class="font-black text-amber-800 mt-2 text-sm sm:text-base">課文與聽力</div>
+            <div class="text-[11px] text-amber-600 font-medium mt-0.5">朗讀・聽力挑戰</div>
           </button>
 
           <button data-stage="review" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-pop bg-emerald-50 border-emerald-200">
@@ -251,60 +251,60 @@
               <span class="text-2xl sm:text-3xl">👾</span>
               <span id="done-review" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-white text-emerald-600">複習</span>
             </div>
-            <div class="font-black text-emerald-900 mt-2 text-sm sm:text-base">錯題小怪獸</div>
+            <div class="font-black text-emerald-800 mt-2 text-sm sm:text-base">錯題小怪獸</div>
             <div class="text-[11px] text-emerald-600 font-medium mt-0.5">復仇複習・清空</div>
           </button>
         </div>
 
-        <div id="stage-content" class="pt-4 border-t-2 border-dashed border-teal-200"></div>
+        <div id="stage-content" class="pt-4 border-t-2 border-dashed border-orange-200"></div>
       </div>
     </section>
 
     <!-- TAB: BATTLE GAME (用積點兌換遊玩) -->
     <section id="tab-battle" class="hidden space-y-4">
-      <div class="ww-card rounded-3xl p-5 sm:p-6">
+      <div class="fun-card rounded-3xl p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <h2 class="font-black text-xl text-teal-800 flex items-center gap-2"><span>⚔️</span> 單字對戰小遊戲</h2>
+            <h2 class="font-black text-xl text-orange-700 flex items-center gap-2"><span>⚔️</span> 單字對戰小遊戲</h2>
             <p class="text-xs sm:text-sm text-gray-500 font-medium mt-0.5">每次消耗 <b>5 ⭐ 積點</b> 入場，打敗英文小怪獸就贏得勝利獎勵！</p>
           </div>
-          <div class="px-4 py-1.5 rounded-full bg-amber-100 border-2 border-amber-300 font-black text-amber-700 text-sm">
+          <div class="px-4 py-1.5 rounded-full bg-yellow-100 border-2 border-yellow-300 font-black text-amber-700 text-sm">
             目前積點：<span id="battle-points-text">0</span> ⭐
           </div>
         </div>
 
-        <div id="battle-lobby" class="text-center py-8 px-4 rounded-2xl bg-gradient-to-br from-teal-50 via-amber-50 to-rose-50 border-2 border-dashed border-teal-200 space-y-4">
+        <div id="battle-lobby" class="text-center py-8 px-4 rounded-2xl bg-gradient-to-br from-orange-50 via-amber-50 to-sky-50 border-2 border-dashed border-orange-200 space-y-4">
           <div class="text-6xl animate-bounce">👾</div>
-          <div class="font-black text-lg text-teal-900">準備好挑戰 WW5 單字小怪獸了嗎？</div>
+          <div class="font-black text-lg text-orange-900">準備好挑戰 HWG1 單字小怪獸了嗎？</div>
           <p class="text-xs sm:text-sm text-gray-600 font-medium max-w-md mx-auto">
-            答對英文單字四選一即可發動攻擊，打敗 5 滴血的小怪獸獲得 <b>+2 ⭐ 勝利獎勵</b>！
+            答對英文單字三選一即可發動攻擊，打敗 5 滴血的小怪獸獲得 <b>+2 ⭐ 勝利獎勵</b>！
           </p>
-          <button id="btn-start-battle" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-teal-500 to-rose-400 text-white font-black text-base btn-pop">
+          <button id="btn-start-battle" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-sky-500 text-white font-black text-base btn-pop">
             ⚔️ 花費 5 ⭐ 開始對戰
           </button>
         </div>
 
         <div id="battle-arena" class="hidden space-y-4">
           <div class="grid grid-cols-2 gap-3 text-center">
-            <div class="p-3 rounded-2xl bg-teal-50 border-2 border-teal-200">
-              <div class="text-3xl mb-1" id="battle-player-icon">👾</div>
-              <div class="font-black text-xs text-teal-800">我方 HP</div>
+            <div class="p-3 rounded-2xl bg-orange-50 border-2 border-orange-200">
+              <div class="text-3xl mb-1" id="battle-player-icon">🐶</div>
+              <div class="font-black text-xs text-orange-800">我方 HP</div>
               <div id="battle-player-hp" class="text-base mt-1">❤️❤️❤️</div>
             </div>
-            <div class="p-3 rounded-2xl bg-rose-50 border-2 border-rose-200">
+            <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-200">
               <div class="text-3xl mb-1" id="battle-enemy-icon">👹</div>
-              <div class="font-black text-xs text-rose-800">小怪獸 HP</div>
+              <div class="font-black text-xs text-sky-800">小怪獸 HP</div>
               <div id="battle-enemy-hp" class="text-base mt-1">❤️❤️❤️❤️❤️</div>
             </div>
           </div>
 
-          <div class="p-5 rounded-2xl bg-white border-2 border-amber-200 text-center space-y-3">
+          <div class="p-5 rounded-2xl bg-white border-2 border-orange-200 text-center space-y-3">
             <div class="flex items-center justify-center gap-2">
-              <span id="battle-word-en" class="font-cute font-black text-3xl text-teal-800">apple</span>
-              <button id="btn-battle-speak" class="px-3 py-1 rounded-full bg-teal-100 text-teal-700 text-xs font-bold btn-pop">🔊 發音</button>
+              <span id="battle-word-en" class="font-cute font-black text-3xl text-orange-700">apple</span>
+              <button id="btn-battle-speak" class="px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-bold btn-pop">🔊 發音</button>
             </div>
             <div class="text-xs font-bold text-gray-500">選出正確的中文意思發動攻擊！</div>
-            <div id="battle-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1"></div>
+            <div id="battle-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1"></div>
             <div id="battle-feedback" class="text-sm font-black hidden pt-1"></div>
           </div>
         </div>
@@ -314,8 +314,8 @@
           <div id="battle-result-title" class="font-black text-xl text-emerald-800">勝利！</div>
           <div id="battle-result-desc" class="text-xs sm:text-sm font-bold text-emerald-700"></div>
           <div class="flex justify-center gap-2 pt-2">
-            <button id="btn-battle-again" class="px-6 py-2.5 rounded-2xl bg-teal-600 text-white font-bold text-sm btn-pop">🔄 再戰一場 (5⭐)</button>
-            <button id="btn-battle-back" class="px-5 py-2.5 rounded-2xl bg-white text-teal-700 border-2 border-teal-200 font-bold text-sm btn-pop">回大廳</button>
+            <button id="btn-battle-again" class="px-6 py-2.5 rounded-2xl bg-orange-500 text-white font-bold text-sm btn-pop">🔄 再戰一場 (5⭐)</button>
+            <button id="btn-battle-back" class="px-5 py-2.5 rounded-2xl bg-white text-orange-700 border-2 border-orange-200 font-bold text-sm btn-pop">回大廳</button>
           </div>
         </div>
       </div>
@@ -323,31 +323,31 @@
 
     <!-- TAB: TEXTBOOK LIBRARY -->
     <section id="tab-library" class="hidden space-y-5">
-      <div class="ww-card rounded-3xl p-5 sm:p-6">
+      <div class="fun-card rounded-3xl p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <h2 class="font-black text-xl text-teal-800 flex items-center gap-2"><span>📚</span> WW5 課本與音檔匯入區</h2>
-            <p class="text-xs sm:text-sm text-gray-500 font-medium mt-0.5">匯入 Wonder World 5 課本與習作 PDF 或 MP3，系統會自動依單元建立資料夾！</p>
+            <h2 class="font-black text-xl text-orange-700 flex items-center gap-2"><span>📚</span> HWG1 課本與音檔匯入區</h2>
+            <p class="text-xs sm:text-sm text-gray-500 font-medium mt-0.5">匯入 HWG1 課本與習作 PDF 或 MP3，系統會自動依單元建立資料夾！</p>
           </div>
-          <button id="btn-toggle-import" class="px-4 py-2 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm btn-pop">+ 匯入課本檔案</button>
+          <button id="btn-toggle-import" class="px-4 py-2 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm btn-pop">+ 匯入課本檔案</button>
         </div>
 
-        <div id="import-panel" class="mb-5 p-4 rounded-2xl bg-amber-50/80 border-2 border-dashed border-amber-200 space-y-3">
+        <div id="import-panel" class="mb-5 p-4 rounded-2xl bg-sky-50/80 border-2 border-dashed border-sky-200 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-amber-800 mb-1">1. 選擇 PDF 或音檔（可一次多選）</label>
-              <input id="library-file-input" type="file" multiple accept=".pdf,audio/*" class="w-full text-xs bg-white p-2 rounded-xl border border-amber-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-800 cursor-pointer">
+              <label class="block text-xs font-bold text-sky-700 mb-1">1. 選擇 PDF 或音檔（可一次多選）</label>
+              <input id="library-file-input" type="file" multiple accept=".pdf,audio/*" class="w-full text-xs bg-white p-2 rounded-xl border border-sky-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-100 file:text-sky-700 cursor-pointer">
             </div>
             <div>
-              <label class="block text-xs font-bold text-amber-800 mb-1">2. 指定資料夾名稱（留空＝自動辨識）</label>
-              <input id="library-folder-override" type="text" placeholder="例如：WW5 Unit 1" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white text-sm outline-none">
+              <label class="block text-xs font-bold text-sky-700 mb-1">2. 指定資料夾名稱（留空＝自動辨識）</label>
+              <input id="library-folder-override" type="text" placeholder="例如：HWG1 Unit 1" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white text-sm outline-none">
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="import-preview-text" class="text-xs font-bold text-amber-800">尚未選擇檔案（支援 PDF、MP3、M4A、WAV）</span>
+            <span id="import-preview-text" class="text-xs font-bold text-sky-700">尚未選擇檔案（支援 PDF、MP3、M4A、WAV）</span>
             <div class="flex gap-2">
               <button id="btn-cancel-import" class="px-4 py-1.5 rounded-xl bg-white text-gray-500 border border-gray-200 text-xs font-bold">收起</button>
-              <button id="btn-confirm-import" class="px-5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold btn-pop">✨ 自動辨識並匯入</button>
+              <button id="btn-confirm-import" class="px-5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold btn-pop">✨ 自動辨識並匯入</button>
             </div>
           </div>
         </div>
@@ -355,10 +355,10 @@
         <div id="library-folders" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
 
-      <div id="library-viewer" class="hidden ww-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-teal-200 pb-3">
+      <div id="library-viewer" class="hidden fun-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-orange-200 pb-3">
           <div>
-            <h3 id="viewer-folder-title" class="font-black text-lg text-teal-800">📁 課本資料夾</h3>
+            <h3 id="viewer-folder-title" class="font-black text-lg text-orange-700">📁 課本資料夾</h3>
             <p class="text-xs text-gray-500 font-bold mt-0.5">點擊下方檔案即可播放音檔或開啟 PDF 閱讀</p>
           </div>
           <div class="flex items-center gap-2">
@@ -374,26 +374,26 @@
     <!-- TAB: LEARNING RECORD -->
     <section id="tab-parent" class="hidden space-y-5">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div class="ww-card rounded-3xl p-4 text-center">
+        <div class="fun-card rounded-3xl p-4 text-center">
           <div class="text-xs font-bold text-gray-500">目前累積</div>
-          <div id="record-total-points" class="font-black text-2xl text-amber-600 mt-1">0 ⭐</div>
+          <div id="record-total-points" class="font-black text-2xl text-orange-600 mt-1">0 ⭐</div>
         </div>
-        <div class="ww-card rounded-3xl p-4 text-center">
+        <div class="fun-card rounded-3xl p-4 text-center">
           <div class="text-xs font-bold text-gray-500">已完成關卡數</div>
-          <div id="record-completed-stages" class="font-black text-2xl text-teal-600 mt-1">0</div>
+          <div id="record-completed-stages" class="font-black text-2xl text-sky-600 mt-1">0</div>
         </div>
-        <div class="ww-card rounded-3xl p-4 text-center">
+        <div class="fun-card rounded-3xl p-4 text-center">
           <div class="text-xs font-bold text-gray-500">待消滅錯題怪獸</div>
           <div id="record-mistakes-count" class="font-black text-2xl text-rose-500 mt-1">0</div>
         </div>
       </div>
 
-      <div class="ww-card rounded-3xl p-5 sm:p-6">
-        <h3 class="font-black text-lg text-teal-800 mb-1">🔄 跨裝置備份與還原（JSON）</h3>
-        <p class="text-xs sm:text-sm text-gray-500 font-medium mb-4">將小五英文的積點與進度匯出成備份檔，換手機或 iPad 匯入就不會重來！</p>
+      <div class="fun-card rounded-3xl p-5 sm:p-6">
+        <h3 class="font-black text-lg text-orange-700 mb-1">🔄 跨裝置備份與還原（JSON）</h3>
+        <p class="text-xs sm:text-sm text-gray-500 font-medium mb-4">將小三英文的積點與進度匯出成備份檔，換手機或 iPad 匯入就不會重來！</p>
         <div class="flex flex-wrap gap-3">
-          <button id="btn-export-json" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold btn-pop text-sm">📤 匯出備份檔 (.json)</button>
-          <label class="flex-1 min-w-[160px] py-2.5 px-4 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold btn-pop text-sm text-center cursor-pointer">
+          <button id="btn-export-json" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold btn-pop text-sm">📤 匯出備份檔 (.json)</button>
+          <label class="flex-1 min-w-[160px] py-2.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold btn-pop text-sm text-center cursor-pointer">
             📥 匯入備份檔 (.json)
             <input id="input-import-json" type="file" accept=".json,application/json" class="hidden">
           </label>
@@ -404,8 +404,8 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 px-3" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
-    <div class="ww-card rounded-3xl flex justify-around py-2 px-1">
-      <button data-tab="home" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-teal-700 font-bold text-[11px]"><span class="text-lg">🏝️</span>闖關</button>
+    <div class="fun-card rounded-3xl flex justify-around py-2 px-1">
+      <button data-tab="home" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-orange-600 font-bold text-[11px]"><span class="text-lg">🏝️</span>闖關</button>
       <button data-tab="battle" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-gray-500 font-bold text-[11px]"><span class="text-lg">⚔️</span>對戰</button>
       <button data-tab="library" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-gray-500 font-bold text-[11px]"><span class="text-lg">📚</span>課本</button>
       <button data-tab="parent" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-gray-500 font-bold text-[11px]"><span class="text-lg">📋</span>紀錄</button>
@@ -414,275 +414,245 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  // ==================== WW5 小五真實課本與習作內容 ====================
+  // ==================== HWG1 小三真實課本與習作內容 ====================
   const UNITS = {
-    getready: {
-      label: 'Get Ready',
-      title: 'WW5 Get Ready（長母音 a_e/ai/ay・大數字）',
-      subtitle: '對應：課本 p.14–16 / 習作 p.2–3（gate, pail, day / Bus 101 / Class 508）',
+    starter: {
+      label: 'Starter',
+      title: 'HWG1 Starter（Aa–Ee・數字 1–5）',
+      subtitle: '對應：課本 p.1–6 / 習作 p.1–6（Hi! I’m Edison. / 字母 Aa–Ee / 1–5）',
       vocab: [
-        { en: 'gate', zh: '大門 (a_e)', ex: 'I wave hello by the gate.', icon: '🚪' },
-        { en: 'wave', zh: '揮手 (a_e)', ex: 'I wave hello to my friend.', icon: '👋' },
-        { en: 'pail', zh: '水桶 (ai)', ex: 'I see a pail in the rain.', icon: '🪣' },
-        { en: 'rain', zh: '下雨 (ai)', ex: 'It rains all day.', icon: '🌧️' },
-        { en: 'day', zh: '一天 (ay)', ex: 'I like to play on a rainy day.', icon: '📅' },
-        { en: 'play', zh: '玩耍 (ay)', ex: 'We like to play together.', icon: '🤸' },
-        { en: 'twelve', zh: '十二 (12)', ex: 'Twelve books.', icon: '🔢' },
-        { en: 'fifteen', zh: '十五 (15)', ex: 'Number fifteen.', icon: '🔢' },
-        { en: 'forty', zh: '四十 (40)', ex: 'Forty apples.', icon: '🔢' },
-        { en: 'fifty', zh: '五十 (50)', ex: 'Fifty points.', icon: '💯' }
+        { en: 'ant', zh: '螞蟻 (Aa)', ex: 'A is for ant.', icon: '🐜' },
+        { en: 'apple', zh: '蘋果 (Aa)', ex: 'I like red apples.', icon: '🍎' },
+        { en: 'bag', zh: '包包 (Bb)', ex: 'This is a bag.', icon: '👜' },
+        { en: 'boy', zh: '男孩 (Bb)', ex: 'He is a boy.', icon: '👦' },
+        { en: 'cat', zh: '貓咪 (Cc)', ex: 'A cute cat.', icon: '🐱' },
+        { en: 'cup', zh: '杯子 (Cc)', ex: 'A blue cup.', icon: '🥤' },
+        { en: 'dog', zh: '小狗 (Dd)', ex: 'The dog is happy.', icon: '🐶' },
+        { en: 'duck', zh: '鴨子 (Dd)', ex: 'A yellow duck.', icon: '🦆' },
+        { en: 'egg', zh: '雞蛋 (Ee)', ex: 'An egg.', icon: '🥚' },
+        { en: 'elephant', zh: '大象 (Ee)', ex: 'A big elephant.', icon: '🐘' },
+        { en: 'one', zh: '一 (1)', ex: 'One apple.', icon: '1️⃣' },
+        { en: 'two', zh: '二 (2)', ex: 'Two watermelons.', icon: '2️⃣' },
+        { en: 'three', zh: '三 (3)', ex: 'Three bananas.', icon: '3️⃣' },
+        { en: 'four', zh: '四 (4)', ex: 'Four oranges.', icon: '4️⃣' },
+        { en: 'five', zh: '五 (5)', ex: 'Five eggs.', icon: '5️⃣' }
       ],
-      grammarTitle: 'Get Ready: 長母音與數字表達',
-      grammarTip: '公車用 Bus 101，班級用 Class 508，比分用 27 to 36。',
+      grammarTitle: 'Starter 打招呼句型',
+      grammarTip: '自我介紹用 Hi! / Hello! I’m + 名字。',
       grammar: [
-        { q: "I'm in ___ 508.", options: ['Class', 'Team', 'Bus', 'Room'], ans: 'Class', hint: '班級用 Class 508！' },
-        { q: "It's 27 ___ 36.", options: ['to', 'at', 'in', 'on'], ans: 'to', hint: '比賽分數幾比幾用 to。' },
-        { q: '哪一個單字發長母音 /eɪ/？', options: ['rain', 'mat', 'red', 'ten'], ans: 'rain', hint: 'ai 發長母音 /eɪ/！' }
+        { q: 'Hi, Abu! ___ Edison.', options: ["I'm", 'You', 'Is'], ans: "I'm", hint: '我是 Edison，要說 I’m Edison.' },
+        { q: 'Hello! I’m Rocky. — ___, Rocky!', options: ['Hi', 'One', 'Cat'], ans: 'Hi', hint: '打招呼回應說 Hi, Rocky!' },
+        { q: '哪一個是小寫的 d？', options: ['d', 'b', 'p'], ans: 'd', hint: '右手比讚是小寫 d 喔！' },
+        { q: '哪一個單字字首是 Aa？', options: ['apple', 'bag', 'dog'], ans: 'apple', hint: 'a-p-p-l-e 蘋果！' }
       ],
-      readingTitle: 'Get Ready Chant: Rain, Rain, Rain',
-      story: 'Rain, rain, rain. It rains all day. Get the pail by the gate. We like to play on a rainy day.',
+      readingTitle: 'Starter Story: Hi, Abu!',
+      story: "Hi, Abu! I'm Edison. E...di...son? Hello! I'm Rocky. Ro...cky? Hi, Rocky!",
       questions: [
-        { q: 'Where is the pail?', options: ['By the gate', 'On the bus', 'In Class 508', 'At home'], ans: 'By the gate' },
-        { q: 'When do we like to play?', options: ['On a rainy day', 'At night', 'At school', 'On Monday'], ans: 'On a rainy day' }
+        { q: 'Who says "Hi, Abu!"?', options: ['Edison', 'Dog', 'Cat'], ans: 'Edison' },
+        { q: 'What is the second friend’s name?', options: ['Rocky', 'Apple', 'Duck'], ans: 'Rocky' }
       ],
       listening: [
-        { say: 'Bus 101 is here.', q: 'Which bus is here?', options: ['Bus 101', 'Bus 508', 'Bus 94', 'Bus 202'], ans: 'Bus 101' },
-        { say: 'I got a 94 on my test.', q: 'What score did he get on his test?', options: ['60', '94', '100', '85'], ans: '94' }
+        { say: "Hi, I'm Edison.", q: "What's his name?", options: ['Edison', 'Rocky', 'Abu'], ans: 'Edison' },
+        { say: 'Three bananas.', q: 'How many bananas?', options: ['2', '3', '5'], ans: '3' }
       ]
     },
     u1: {
       label: 'U1',
-      title: 'WW5 Unit 1: The Best Drink',
-      subtitle: '對應：課本 p.17–30 / 習作 p.4–9（飲料、Do/Does like、ee/ea 發音）',
+      title: "HWG1 Unit 1: What's Your Name?",
+      subtitle: '對應：課本 p.7–20 / 習作 p.7–12（字母 Ff–Jj・問名字與問候）',
       vocab: [
-        { en: 'coffee', zh: '咖啡', ex: 'Dad likes coffee.', icon: '☕' },
-        { en: 'cola', zh: '可樂', ex: 'Do you like cola?', icon: '🥤' },
-        { en: 'lemonade', zh: '檸檬水', ex: 'Lemonade is sour and sweet.', icon: '🍋' },
-        { en: 'tea', zh: '茶 (ea)', ex: "She's drinking peach tea.", icon: '🍵' },
-        { en: 'bubble tea', zh: '珍珠奶茶', ex: 'I like bubble tea.', icon: '🧋' },
-        { en: 'hot chocolate', zh: '熱巧克力', ex: 'Mom likes hot chocolate.', icon: '🍫' },
-        { en: 'soy milk', zh: '豆漿', ex: 'I like low-sugar soy milk.', icon: '🥛' },
-        { en: 'peach', zh: '桃子 (ea)', ex: 'These peaches are for Eve.', icon: '🍑' },
-        { en: 'green', zh: '綠色 (ee)', ex: 'Under a green tree.', icon: '🟢' },
-        { en: 'tree', zh: '樹 (ee)', ex: 'A big green tree.', icon: '🌳' }
+        { en: 'fish', zh: '魚 (Ff)', ex: 'F is for fish.', icon: '🐟' },
+        { en: 'fan', zh: '電風扇 (Ff)', ex: 'A cool fan.', icon: '🪭' },
+        { en: 'goat', zh: '山羊 (Gg)', ex: 'A white goat.', icon: '🐐' },
+        { en: 'girl', zh: '女孩 (Gg)', ex: 'She is a girl.', icon: '👧' },
+        { en: 'hand', zh: '手 (Hh)', ex: 'Raise your hand.', icon: '✋' },
+        { en: 'hat', zh: '帽子 (Hh)', ex: 'A nice hat.', icon: '👒' },
+        { en: 'ink', zh: '墨水 (Ii)', ex: 'Black ink.', icon: '🖋️' },
+        { en: 'insect', zh: '昆蟲 (Ii)', ex: 'A little insect.', icon: '🐞' },
+        { en: 'jet', zh: '噴射機 (Jj)', ex: 'A fast jet.', icon: '✈️' },
+        { en: 'jam', zh: '果醬 (Jj)', ex: 'Sweet jam.', icon: '🍓' }
       ],
-      grammarTitle: 'Unit 1: Do / Does ... like ...?',
-      grammarTip: 'I/you/we/they 用 do；he/she/單數用 does。do/does 後面接原形動詞 like！',
+      grammarTitle: "Unit 1: What's your name? / How are you?",
+      grammarTip: '問名字：What’s your name? 答：I’m ... / My name is ...。問好：How are you? 答：I’m fine / good / OK.',
       grammar: [
-        { q: '___ you like soy milk? No, I don’t.', options: ['Do', 'Does', 'Are', 'Is'], ans: 'Do', hint: 'you 搭配 Do。' },
-        { q: '___ Kevin like juice? Yes, he does.', options: ['Does', 'Do', 'Is', 'Are'], ans: 'Does', hint: 'Kevin 是單數，搭配 Does。' },
-        { q: 'Boka ___ milk tea.', options: ['likes', 'like', 'liking', 'liked'], ans: 'likes', hint: 'Boka 是第三人稱單數，like 要加 s。' },
-        { q: 'Does Andy ___ juice?', options: ['like', 'likes', 'liked', 'liking'], ans: 'like', hint: '有了 Does，動詞要還原成 like！' }
+        { q: "What's your name? ___ Teddy.", options: ["I'm", 'Fine', 'Good'], ans: "I'm", hint: '回答名字用 I’m Teddy.' },
+        { q: "How are you? ___.", options: ["I'm fine.", 'My name is Mia.', 'Hello, Rocky.'], ans: "I'm fine.", hint: '問「你好嗎？」要回答 I’m fine.' },
+        { q: 'Are you OK, Abu? ___', options: ["I'm OK.", "I'm jet.", 'A goat.'], ans: "I'm OK.", hint: '回答 OK 喔！' },
+        { q: '名字第一個字母要？', options: ['大寫', '小寫', '不用寫'], ans: '大寫', hint: '排頭大、名字大、I 最大！' }
       ],
-      readingTitle: 'How to Choose Healthy Drinks (課本 p.26–27)',
-      story: "Sweet drinks are not good for you. Here is the sugar content in 500ml drinks: water has 0g of sugar, low-sugar soy milk has 12.5g, bubble tea has 40g, cola has 55g, and juice has 60g! Water is the best drink. Think before you drink!",
+      readingTitle: 'Unit 1 Story: A-TEAM!',
+      story: "Hi, Edison! Are you OK? I'm fine. Hi! My name is Amber. What's your name? I'm Rocky. My name is Mia. Hello, Rocky. Hello, Abu! I'm Teddy. How are you? I'm fine. Abu, Teddy, Edison, Amber, Mia, and Rocky! A-TEAM!",
       questions: [
-        { q: 'Which drink has 0g of sugar?', options: ['Water', 'Cola', 'Juice', 'Bubble tea'], ans: 'Water' },
-        { q: 'How much sugar is in 500ml of bubble tea?', options: ['12.5g', '40g', '60g', '55g'], ans: '40g' },
-        { q: 'Which drink has the MOST sugar?', options: ['Cola (55g)', 'Juice (60g)', 'Soy milk (12.5g)', 'Water (0g)'], ans: 'Juice (60g)' }
+        { q: "What's the girl's name with glasses?", options: ['Amber', 'Jet', 'Goat'], ans: 'Amber' },
+        { q: 'How is Teddy?', options: ['Fine', 'Sad', 'Ink'], ans: 'Fine' }
       ],
       listening: [
-        { say: 'Does Kevin like juice? Yes, he does.', q: 'Does Kevin like juice?', options: ['Yes, he does.', 'No, he doesn’t.', 'I don’t know.', 'Not mentioned.'], ans: 'Yes, he does.' },
-        { say: 'Water is the best.', q: 'Which drink is the best?', options: ['Water', 'Cola', 'Bubble tea', 'Coffee'], ans: 'Water' }
+        { say: 'My name is Amber.', q: "What's her name?", options: ['Amber', 'Teddy', 'Mia'], ans: 'Amber' },
+        { say: "I'm good.", q: 'How is she?', options: ['Good', 'Hungry', 'Angry'], ans: 'Good' }
       ]
     },
     u2: {
       label: 'U2',
-      title: "WW5 Unit 2: Let's Make Fruit Salad",
-      subtitle: '對應：課本 p.31–44（水果、How many need、i_e/ie/igh 發音）',
+      title: 'HWG1 Unit 2: How Old Are You?',
+      subtitle: '對應：課本 p.21–34 / 習作 p.13–18（字母 Kk–Oo・數字 6–10・問年齡）',
       vocab: [
-        { en: 'apples', zh: '蘋果', ex: 'We need two apples.', icon: '🍎' },
-        { en: 'bananas', zh: '香蕉', ex: 'Four bananas.', icon: '🍌' },
-        { en: 'grapes', zh: '葡萄', ex: 'We need a lot of grapes.', icon: '🍇' },
-        { en: 'guavas', zh: '芭樂', ex: 'Two green guavas.', icon: '🍐' },
-        { en: 'oranges', zh: '柳橙', ex: 'We need six oranges.', icon: '🍊' },
-        { en: 'papayas', zh: '木瓜', ex: 'Two papayas.', icon: '🥭' },
-        { en: 'pineapples', zh: '鳳梨', ex: 'He needs one pineapple.', icon: '🍍' },
-        { en: 'bite', zh: '咬 (i_e)', ex: 'Take a bite.', icon: '😋' },
-        { en: 'pie', zh: '派 (ie)', ex: 'The apple pie is yummy.', icon: '🥧' },
-        { en: 'light', zh: '燈光 (igh)', ex: 'Turn off the light.', icon: '💡' },
-        { en: 'night', zh: '夜晚 (igh)', ex: 'Say good night.', icon: '🌙' }
+        { en: 'key', zh: '鑰匙 (Kk)', ex: 'This is a key.', icon: '🔑' },
+        { en: 'kite', zh: '風箏 (Kk)', ex: 'A rainbow kite.', icon: '🪁' },
+        { en: 'lion', zh: '獅子 (Ll)', ex: 'A big lion.', icon: '🦁' },
+        { en: 'leg', zh: '腿 (Ll)', ex: 'My leg.', icon: '🦵' },
+        { en: 'monkey', zh: '猴子 (Mm)', ex: 'A funny monkey.', icon: '🐒' },
+        { en: 'milk', zh: '牛奶 (Mm)', ex: 'Drink some milk.', icon: '🥛' },
+        { en: 'nose', zh: '鼻子 (Nn)', ex: 'My nose.', icon: '👃' },
+        { en: 'neck', zh: '脖子 (Nn)', ex: 'A long neck.', icon: '🦒' },
+        { en: 'ox', zh: '公牛 (Oo)', ex: 'A strong ox.', icon: '🐂' },
+        { en: 'otter', zh: '水獺 (Oo)', ex: 'A cute otter.', icon: '🦦' },
+        { en: 'six', zh: '六 (6)', ex: 'I am six.', icon: '6️⃣' },
+        { en: 'seven', zh: '七 (7)', ex: 'I am seven.', icon: '7️⃣' },
+        { en: 'eight', zh: '八 (8)', ex: 'I am eight.', icon: '8️⃣' },
+        { en: 'nine', zh: '九 (9)', ex: 'I am nine.', icon: '9️⃣' },
+        { en: 'ten', zh: '十 (10)', ex: 'I am ten.', icon: '🔟' }
       ],
-      grammarTitle: 'Unit 2: How many ... do / does ... need?',
-      grammarTip: 'How many 後面接複數名詞；I/you/we/they + need，he/she + needs。',
+      grammarTitle: 'Unit 2: How old are you? / Thank you.',
+      grammarTip: '問年齡：How old are you? 答：I’m + 數字 (years old). 別人說 Thank you. 要回 You’re welcome.',
       grammar: [
-        { q: 'How many ___ do we need? Six oranges.', options: ['oranges', 'orange', 'an orange', 'the orange'], ans: 'oranges', hint: 'How many 後面名詞要加 s！' },
-        { q: 'How many apples ___ Adam need? One.', options: ['does', 'do', 'is', 'are'], ans: 'does', hint: 'Adam 是三單，用 does。' },
-        { q: 'She ___ seven oranges.', options: ['needs', 'need', 'needing', 'to need'], ans: 'needs', hint: 'She 三單，need 要加 s。' },
-        { q: 'They ___ two papayas.', options: ['need', 'needs', 'to need', 'needing'], ans: 'need', hint: 'They 用原形 need。' }
+        { q: "How old are you? I'm ___ years old.", options: ['eight', 'lion', 'key'], ans: 'eight', hint: '回答年齡要填數字 eight！' },
+        { q: "Thank you! — ___.", options: ["You're welcome.", "I'm nine.", 'STOP!'], ans: "You're welcome.", hint: '謝謝 → 不客氣！' },
+        { q: 'I’m ___ (10 歲).', options: ['ten', 'six', 'seven'], ans: 'ten', hint: '10 的英文是 ten。' },
+        { q: '哪一個單字字首是 Mm？', options: ['monkey', 'nose', 'kite'], ans: 'monkey', hint: 'm-o-n-k-e-y 猴子！' }
       ],
-      readingTitle: 'Eating Smart with Fruit (課本 p.40–41)',
-      story: "Fruit is tasty and healthy. Eating a rainbow of fruit is good for our bodies. We need three servings of fruit every day. One serving is about the size of a fist. A smart eater eats enough fruit and different kinds of fruit every day!",
+      readingTitle: 'Unit 2 Story: At the Health Center',
+      story: "Line up, please. What's your name? My name is Rocky. I'm Abu. How old are you? I'm nine years old. How old are you, Rocky? I'm eight. Thank you. You're welcome!",
       questions: [
-        { q: 'How many servings of fruit do we need every day?', options: ['One', 'Three', 'Ten', 'Five'], ans: 'Three' },
-        { q: 'How big is one serving of fruit?', options: ['Size of a fist', 'Size of a table', 'Size of a house', 'Size of a car'], ans: 'Size of a fist' },
-        { q: 'Who is a smart eater?', options: ['Eats 1 banana, 1 orange, and 1 apple', 'Eats 5 apples', 'Eats no fruit', 'Eats 10 bananas'], ans: 'Eats 1 banana, 1 orange, and 1 apple' }
+        { q: 'How old is Edison?', options: ['Eight', 'Nine', 'Ten'], ans: 'Nine' },
+        { q: 'How old is Rocky?', options: ['Six', 'Eight', 'Ten'], ans: 'Eight' }
       ],
       listening: [
-        { say: 'We need six oranges.', q: 'How many oranges do they need?', options: ['5 oranges', '6 oranges', '7 oranges', '8 oranges'], ans: '6 oranges' },
-        { say: 'Turn off the light and say good night.', q: 'What should you turn off before bed?', options: ['The light', 'The fan', 'The TV', 'The music'], ans: 'The light' }
+        { say: "I'm ten years old.", q: 'How old is he?', options: ['8', '9', '10'], ans: '10' },
+        { say: "You're welcome.", q: 'What does he say?', options: ["You're welcome.", 'How old are you?', 'Line up!'], ans: "You're welcome." }
       ]
     },
     r1: {
       label: 'R1',
-      title: 'WW5 Review 1 (U1–U2 複習)',
-      subtitle: '對應：課本 p.45–48（水果攤對話、a/e/i 長母音）',
+      title: 'HWG1 Review 1 (Aa–Oo 複習)',
+      subtitle: '對應：習作 p.19–22（Starter + Unit 1 + Unit 2 綜合練習）',
       vocab: [
-        { en: 'clerk', zh: '店員', ex: 'The clerk helps the customer.', icon: '🧑‍💼' },
-        { en: 'customer', zh: '顧客', ex: 'The customer needs pineapples.', icon: '🛍️' },
-        { en: 'fresh', zh: '新鮮的', ex: 'The grapes are nice and fresh.', icon: '✨' },
-        { en: 'sour', zh: '酸的', ex: "It's sweet and sour.", icon: '🍋' },
-        { en: 'bottle', zh: '瓶子', ex: 'One bottle of apple juice.', icon: '🍾' }
+        { en: 'leg', zh: '腿 (Ll)', ex: 'My leg.', icon: '🦵' },
+        { en: 'boy', zh: '男孩 (Bb)', ex: 'A happy boy.', icon: '👦' },
+        { en: 'neck', zh: '脖子 (Nn)', ex: 'My neck.', icon: '🦒' },
+        { en: 'jam', zh: '果醬 (Jj)', ex: 'Yummy jam.', icon: '🍓' },
+        { en: 'hello', zh: '哈囉', ex: 'Hello! How are you?', icon: '👋' }
       ],
       grammarTitle: 'Review 1 綜合問答',
-      grammarTip: '複習 Do/Does like 與 How many need！',
+      grammarTip: '分清楚 What’s your name?（名字）、How are you?（問候）、How old are you?（年齡）。',
       grammar: [
-        { q: 'How many pineapples do you need? I ___ two pineapples.', options: ['need', 'needs', 'like', 'likes'], ans: 'need', hint: 'I 搭配 need。' },
-        { q: 'Does Mary like bubble tea? No, she ___.', options: ["doesn't", "don't", "isn't", "aren't"], ans: "doesn't", hint: 'Does 問就用 doesn’t 否答！' }
+        { q: 'How are you? — ___', options: ["I'm fine.", "I'm Edison.", "I'm seven."], ans: "I'm fine.", hint: '問候回答 I’m fine.' },
+        { q: 'How old are you? — ___', options: ["I'm seven years old.", "I'm fine.", "I'm Edison."], ans: "I'm seven years old.", hint: '問年齡回答數字！' },
+        { q: "What's your name? — ___", options: ["I'm Edison.", "I'm fine.", "I'm seven."], ans: "I'm Edison.", hint: '問名字回答人名！' }
       ],
-      readingTitle: 'Review 1: At the Fruit Stand (課本 p.46)',
-      story: "Clerk: May I help you? Customer: Do you have pineapples? Clerk: Sure! How many pineapples do you need? Customer: I need two pineapples. I also need five apples. Clerk: We don't have apples today. How about apple juice? It's 100% juice. Customer: It's sweet and sour. Please give me one bottle.",
+      readingTitle: 'Review 1 小短文',
+      story: "Hello! How are you? I'm fine. My name is Leo. I'm five years old. Thank you! You're welcome!",
       questions: [
-        { q: 'How many pineapples does the customer need?', options: ['Two', 'Five', 'One', 'Three'], ans: 'Two' },
-        { q: 'Does the store have apples today?', options: ['Yes, five', 'No, they don’t', 'Yes, two', 'Yes, one bottle'], ans: 'No, they don’t' }
+        { q: 'How old is Leo?', options: ['Four', 'Five', 'Seven'], ans: 'Five' },
+        { q: 'Is Leo fine?', options: ['Yes', 'No', 'Eight'], ans: 'Yes' }
       ],
       listening: [
-        { say: 'Please give me one bottle of apple juice.', q: 'What does the customer buy?', options: ['Apple juice', 'Orange juice', 'Soy milk', 'Cola'], ans: 'Apple juice' }
+        { say: "What's your name? I'm Emma.", q: "What's her name?", options: ['Emma', 'Leo', 'Rocky'], ans: 'Emma' }
       ]
     },
     u3: {
       label: 'U3',
-      title: 'WW5 Unit 3: A Fun Day',
-      subtitle: '對應：課本 p.49–62（星期、What day、o_e/oa/ow 發音與家事）',
+      title: "HWG1 Unit 3: What's This?",
+      subtitle: '對應：習作 p.23–28（字母 Pp–Tt・文具與 This / That）',
       vocab: [
-        { en: 'Sunday', zh: '星期日 (SUN)', ex: 'We take a rest on Sunday.', icon: '☀️' },
-        { en: 'Monday', zh: '星期一 (MON)', ex: "It's Monday. It's a holiday.", icon: '📅' },
-        { en: 'Tuesday', zh: '星期二 (TUE)', ex: 'The zoo opens on Tuesday.', icon: '📅' },
-        { en: 'Wednesday', zh: '星期三 (WED)', ex: 'We clean the living room.', icon: '📅' },
-        { en: 'Thursday', zh: '星期四 (THUR)', ex: 'Clean the bedroom.', icon: '📅' },
-        { en: 'Friday', zh: '星期五 (FRI)', ex: 'Clean the bathroom.', icon: '📅' },
-        { en: 'Saturday', zh: '星期六 (SAT)', ex: "It's Saturday!", icon: '🎉' },
-        { en: 'boat', zh: '小船 (oa)', ex: 'The goat is on the boat.', icon: '⛵' },
-        { en: 'goat', zh: '山羊 (oa)', ex: 'A white goat.', icon: '🐐' },
-        { en: 'snow', zh: '雪 (ow)', ex: 'A yellow coat is in the snow.', icon: '❄️' },
-        { en: 'yellow', zh: '黃色 (ow)', ex: 'A yellow boat.', icon: '🟡' }
+        { en: 'book', zh: '書本', ex: "It's a book.", icon: '📘' },
+        { en: 'pen', zh: '原子筆', ex: "It's a pen.", icon: '🖊️' },
+        { en: 'pencil', zh: '鉛筆', ex: "It's a pencil.", icon: '✏️' },
+        { en: 'eraser', zh: '橡皮擦 (an)', ex: "It's an eraser.", icon: '🧽' },
+        { en: 'ruler', zh: '尺', ex: "It's a ruler.", icon: '📏' },
+        { en: 'marker', zh: '彩色筆', ex: "It's a marker.", icon: '🖍️' }
       ],
-      grammarTitle: 'Unit 3: What day is today? / Is it ... today?',
-      grammarTip: '星期的字首字母「一定要大寫」！專有名詞（Taipei, Kevin, Christmas）也要大寫。',
+      grammarTitle: "Unit 3: What's this / that? It's a / an...",
+      grammarTip: '母音開頭（a, e, i, o, u）要加 an，所以是 an eraser！',
       grammar: [
-        { q: '___ day is today? It’s Sunday.', options: ['What', 'How', 'Where', 'When'], ans: 'What', hint: '問星期幾用 What day is today?' },
-        { q: 'Is it Monday today? No, it ___. It’s Tuesday.', options: ["isn't", "is", "doesn't", "aren't"], ans: "isn't", hint: 'No 後面用 isn’t。' },
-        { q: '哪一個寫法正確？', options: ['Saturday', 'saturday', 'sAturday', 'SATURDAYs'], ans: 'Saturday', hint: '星期字首一定要大寫！' }
+        { q: "What's this? It's ___ eraser.", options: ['an', 'a', 'is'], ans: 'an', hint: 'eraser 是 e 開頭，要加 an！' },
+        { q: "What's that? It's ___ ruler.", options: ['a', 'an', 'am'], ans: 'a', hint: 'ruler 前面加 a。' },
+        { q: "What's this? It's a ___.", options: ['pencil', 'fine', 'ten'], ans: 'pencil', hint: '文具用品是 pencil。' }
       ],
-      readingTitle: 'A Busy Week (課本 p.58–59)',
-      story: "We clean the bedroom on Monday and Thursday. No more toys on the floor. We clean the bathroom on Tuesday and Friday. No more bad smell in the bathroom. We clean the living room on Wednesday and Saturday. No more clothes on the sofa. We can take a rest on Sunday!",
+      readingTitle: 'Unit 3 文具對話',
+      story: "What's this? It's a marker. What's that? It's an eraser. It's a book, a pen, a pencil, and a ruler!",
       questions: [
-        { q: 'When do they clean the bedroom?', options: ['Monday and Thursday', 'Tuesday and Friday', 'Wednesday and Saturday', 'Sunday'], ans: 'Monday and Thursday' },
-        { q: 'What do they do on Sunday?', options: ['Clean the bathroom', 'Take a rest', 'Go to school', 'Clean the bedroom'], ans: 'Take a rest' }
+        { q: 'What is "that"?', options: ['An eraser', 'A ruler', 'A pen'], ans: 'An eraser' },
+        { q: 'What is "this"?', options: ['A marker', 'A book', 'A dog'], ans: 'A marker' }
       ],
       listening: [
-        { say: "It's Monday. The zoo is closed today.", q: 'What day is the zoo closed?', options: ['Sunday', 'Monday', 'Tuesday', 'Wednesday'], ans: 'Monday' }
+        { say: "It's an eraser.", q: 'What is it?', options: ['An eraser', 'A ruler', 'A pen'], ans: 'An eraser' },
+        { say: "It's a book.", q: 'What is it?', options: ['A book', 'A pencil', 'A marker'], ans: 'A book' }
       ]
     },
     u4: {
       label: 'U4',
-      title: 'WW5 Unit 4: My Favorite Subject',
-      subtitle: '對應：課本 p.63–76（科目、所有格 my/his/her/their、u_e/ue/ui 發音）',
+      title: 'HWG1 Unit 4: What Color Is It?',
+      subtitle: '對應：習作 p.29–34（字母 Uu–Zz・顏色單字）',
       vocab: [
-        { en: 'art', zh: '美術', ex: 'Jello likes art class.', icon: '🎨' },
-        { en: 'Chinese', zh: '國語', ex: 'They write Chinese words.', icon: '📖' },
-        { en: 'English', zh: '英語', ex: 'My favorite subject is English.', icon: '🔤' },
-        { en: 'math', zh: '數學', ex: 'I love math!', icon: '➗' },
-        { en: 'music', zh: '音樂', ex: 'We sing in music class.', icon: '🎵' },
-        { en: 'PE', zh: '體育', ex: 'Boka plays tee ball in PE class.', icon: '🏀' },
-        { en: 'science', zh: '自然科學', ex: 'His favorite subject is science.', icon: '🔬' },
-        { en: 'social studies', zh: '社會', ex: 'We learn social studies.', icon: '🌍' },
-        { en: 'cute', zh: '可愛的 (u_e)', ex: 'Luke is cute.', icon: '🥰' },
-        { en: 'blue', zh: '藍色 (ue)', ex: 'The glue is blue.', icon: '🔵' },
-        { en: 'fruit', zh: '水果 (ui)', ex: 'The fruit is on the suit.', icon: '🍓' }
+        { en: 'red', zh: '紅色', ex: "It's red.", icon: '🔴' },
+        { en: 'blue', zh: '藍色', ex: "It's blue.", icon: '🔵' },
+        { en: 'yellow', zh: '黃色', ex: "It's yellow.", icon: '🟡' },
+        { en: 'green', zh: '綠色', ex: "It's green.", icon: '🟢' },
+        { en: 'black', zh: '黑色', ex: "It's black.", icon: '⚫' },
+        { en: 'white', zh: '白色', ex: "It's white.", icon: '⚪' }
       ],
-      grammarTitle: "Unit 4: What's your / his / her favorite subject?",
-      grammarTip: 'I→my, you→your, he→his, she→her, we→our, they→their。',
+      grammarTitle: 'Unit 4: What color is it?',
+      grammarTip: '問顏色用 What color is it? 答：It’s + 顏色。',
       grammar: [
-        { q: "What's Boka's favorite subject? ___ favorite subject is PE.", options: ['His', 'Her', 'My', 'Our'], ans: 'His', hint: 'Boka 是男生，所有格用 His。' },
-        { q: "What's Linda's favorite subject? ___ favorite subject is art.", options: ['Her', 'His', 'Our', 'Their'], ans: 'Her', hint: 'Linda 是女生，所有格用 Her。' },
-        { q: 'They like PE the best. ___ favorite subject is PE.', options: ['Their', 'Our', 'Your', 'His'], ans: 'Their', hint: 'They 對應的所有格是 Their！' }
+        { q: "What color is it? It's ___.", options: ['yellow', 'ruler', 'eight'], ans: 'yellow', hint: '回答顏色 yellow（黃色）！' },
+        { q: '___ color is it? It’s blue.', options: ['What', 'How', 'Who'], ans: 'What', hint: 'What color is it?' },
+        { q: "What color is the sky? It's ___.", options: ['blue', 'book', 'pen'], ans: 'blue', hint: '天空是藍色的！' }
       ],
-      readingTitle: 'My Favorite Subject (課本 p.72–73)',
-      story: "Jello has art class on Monday. She is painting. Her favorite subject is art. Boka has PE class on Tuesday. He is playing tee ball. His favorite subject is PE. Boka and Jello have Chinese class on Friday. They are writing Chinese words. They both like Chinese!",
+      readingTitle: 'Unit 4 顏色小故事',
+      story: "Look! What color is it? It's red! It's blue! It's yellow! It's green! My dog is black and white.",
       questions: [
-        { q: 'What is Jello’s favorite subject?', options: ['Art', 'PE', 'Math', 'Music'], ans: 'Art' },
-        { q: 'When does Boka have PE class?', options: ['Monday', 'Tuesday', 'Friday', 'Wednesday'], ans: 'Tuesday' },
-        { q: 'What subject do Boka and Jello BOTH like?', options: ['Chinese', 'Math', 'Music', 'Science'], ans: 'Chinese' }
+        { q: 'What color is the dog?', options: ['Black and white', 'Red', 'Yellow'], ans: 'Black and white' }
       ],
       listening: [
-        { say: 'My favorite subject is English.', q: 'What is his favorite subject?', options: ['English', 'Math', 'PE', 'Art'], ans: 'English' },
-        { say: 'Her favorite subject is science.', q: 'What is her favorite subject?', options: ['Science', 'Art', 'Music', 'Social studies'], ans: 'Science' }
+        { say: "It's green.", q: 'What color is it?', options: ['Green', 'Red', 'Blue'], ans: 'Green' },
+        { say: "It's white.", q: 'What color is it?', options: ['White', 'Black', 'Yellow'], ans: 'White' }
       ]
     },
     r2: {
       label: 'R2',
-      title: 'WW5 Review 2 (U3–U4 複習)',
-      subtitle: '對應：課本 p.77–80（Jim 與 Victor 的信件閱讀）',
+      title: 'HWG1 Review 2 (Pp–Zz 複習)',
+      subtitle: '對應：習作 p.35–38（Unit 3 + Unit 4 綜合練習）',
       vocab: [
-        { en: 'cousin', zh: '堂表兄弟姊妹', ex: "I'm happy to have a cousin like you.", icon: '🧑‍🤝‍🧑' },
-        { en: 'weekend', zh: '週末', ex: 'See you next weekend!', icon: '📅' },
-        { en: 'sports center', zh: '運動中心', ex: 'Go to the sports center.', icon: '🏟️' },
-        { en: 'dislike', zh: '不喜歡', ex: 'Jim dislikes math.', icon: '🙅' }
+        { en: 'rabbit', zh: '兔子 (Rr)', ex: 'A white rabbit.', icon: '🐰' },
+        { en: 'zebra', zh: '斑馬 (Zz)', ex: 'A black and white zebra.', icon: '🦓' },
+        { en: 'pink', zh: '粉紅色 (Pp)', ex: "It's pink.", icon: '🩷' },
+        { en: 'Good morning', zh: '早安', ex: 'Good morning!', icon: '🌅' },
+        { en: 'Good afternoon', zh: '午安', ex: 'Good afternoon!', icon: '☀️' }
       ],
       grammarTitle: 'Review 2 綜合練習',
-      grammarTip: '複習星期、科目與所有格的搭配！',
+      grammarTip: '複習文具（a / an）與顏色！',
       grammar: [
-        { q: 'Jim loves English. ___ favorite subject is English.', options: ['His', 'Her', 'Their', 'Our'], ans: 'His', hint: 'Jim 是男生，用 His。' },
-        { q: 'Victor has art class ___ Friday afternoon.', options: ['on', 'at', 'in', 'to'], ans: 'on', hint: '特定星期幾的下午用 on！' }
+        { q: "It's a pencil. It's ___.", options: ['red', 'an', 'how'], ans: 'red', hint: '描述鉛筆是紅色的！' },
+        { q: 'Good job! — ___', options: ['Thanks!', "I'm eight.", 'Blue.'], ans: 'Thanks!', hint: '被稱讚「做得好！」要說 Thanks!' }
       ],
-      readingTitle: 'Letters: Jim & Victor (課本 p.78–79)',
-      story: "Jim writes to his cousin Victor: It's Tuesday. I don't like math, it's hard for me. I love English! I also have PE class on Tuesday. I play tee ball and it's fun. Victor replies: Math is my favorite subject. On Friday afternoon, I have art class and PE class. I don't like art, but I like PE. Maybe we can go to the sports center together!",
+      readingTitle: 'Review 2 小短文',
+      story: "Good morning! It's a book. It's blue. It's an eraser. It's green. Wow! Cool! Good job! Thanks!",
       questions: [
-        { q: 'Does Jim like math?', options: ['Yes, he loves it', 'No, it is hard for him', 'Yes, it is easy', 'Not mentioned'], ans: 'No, it is hard for him' },
-        { q: 'What is Victor’s favorite subject?', options: ['English', 'Math', 'Art', 'PE'], ans: 'Math' },
-        { q: 'What subject do Jim and Victor BOTH like?', options: ['PE', 'Math', 'Art', 'Music'], ans: 'PE' }
+        { q: 'What color is the book?', options: ['Blue', 'Red', 'Green'], ans: 'Blue' },
+        { q: 'What color is the eraser?', options: ['Green', 'White', 'Blue'], ans: 'Green' }
       ],
       listening: [
-        { say: 'Maybe we can go to the sports center together.', q: 'Where do they plan to go together?', options: ['Sports center', 'Library', 'Zoo', 'Park'], ans: 'Sports center' }
-      ]
-    },
-    culture: {
-      label: 'Culture',
-      title: 'WW5 Culture: Chinese New Year',
-      subtitle: '對應：課本 p.81–87（舞龍舞獅、壓歲錢、春聯、年糕、橘子）',
-      vocab: [
-        { en: 'lion dance', zh: '舞獅', ex: 'We watch the lion dance.', icon: '🦁' },
-        { en: 'firecrackers', zh: '鞭炮', ex: 'Firecrackers are loud.', icon: '🧨' },
-        { en: 'lucky money', zh: '壓歲錢', ex: 'Kids get lucky money.', icon: '🧧' },
-        { en: 'rice cake', zh: '年糕', ex: 'We have rice cake for good luck.', icon: '🍘' },
-        { en: 'spring couplet', zh: '春聯', ex: "Let's put up the spring couplets.", icon: '📜' },
-        { en: 'tangerines', zh: '橘子', ex: 'We have tangerines for good luck.', icon: '🍊' }
-      ],
-      grammarTitle: 'Culture 春節文化問答',
-      grammarTip: 'Red is the color of luck in Chinese culture!',
-      grammar: [
-        { q: 'What is the lucky color for Chinese New Year?', options: ['Red', 'Blue', 'Green', 'Black'], ans: 'Red', hint: '紅色代表好運！' },
-        { q: 'What do we say during Chinese New Year?', options: ['Happy Chinese New Year!', 'Trick or treat!', 'Merry Christmas!', 'Good night!'], ans: 'Happy Chinese New Year!', hint: '新年快樂！' }
-      ],
-      readingTitle: 'Story: Chinese New Year (課本 p.84–86)',
-      story: "Chinese New Year is coming. Everyone is busy! Let's put up the spring couplets. We have tangerines and rice cake for good luck. Happy Chinese New Year! Red is everywhere. Red is the color of luck in Chinese culture. Gong Xi Fa Cai!",
-      questions: [
-        { q: 'What fruit do they have for good luck?', options: ['Tangerines', 'Guavas', 'Apples', 'Bananas'], ans: 'Tangerines' },
-        { q: 'What is the color of luck in Chinese culture?', options: ['Red', 'Blue', 'Green', 'Yellow'], ans: 'Red' }
-      ],
-      listening: [
-        { say: 'We have tangerines for good luck.', q: 'What fruit do they have for good luck?', options: ['Tangerines', 'Bananas', 'Papayas', 'Pineapples'], ans: 'Tangerines' }
+        { say: "It's a ruler. It's white.", q: 'What color is the ruler?', options: ['White', 'Blue', 'Green'], ans: 'White' }
       ]
     }
   };
 
-  const AVATARS = ['👾', '🐙', '🦄', '🦊', '🐼', '🦁', '🍊', '🧋'];
-  const STORAGE_KEY = 'grade5_ww5_points_v1';
-  const EMAIL_KEY = 'grade5_ww5_email';
-  const NAME_KEY = 'grade5_ww5_name';
-  // 將您在 Google Apps Script 部署的「網頁應用程式網址」貼在這裡即可啟用跨裝置雲端同步
-  const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbwNOoisFL5eUOR0ZI35H31nWXNF-6aBANVwiJ6ira0CgYh7loaTZpstytw83v740kOU/exec';
+  const AVATARS = ['🐶', '🐱', '🐰', '🦁', '🐼', '🐥', '🐻', '🚀'];
+  const STORAGE_KEY = 'grade3_hwg1_points_v1';
+  const EMAIL_KEY = 'grade3_hwg1_email';
+  const NAME_KEY = 'grade3_hwg1_name';
+  // 將您在 Google Apps Script 部署的「網頁應用程式網址」貼在這裡即可啟用跨裝置同步
+  const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbymn1w6T5KSZnyPc3sb7uabZRCKkwSJZzndxfDz5eFXoIfv-NnIUUlA9R2AEZquJwow9Q/exec';
 
   function getActiveKey() {
     const email = (localStorage.getItem(EMAIL_KEY) || '').trim().toLowerCase();
@@ -690,7 +660,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function defaultState() {
-    return { studentName: '', avatar: '👾', points: 0, streak: 1, completed: {}, stageProgress: {}, stageWrong: {}, mistakes: [], libraryRewarded: {} };
+    return { studentName: '', avatar: '🐶', points: 0, streak: 1, completed: {}, stageProgress: {}, stageWrong: {}, mistakes: [], libraryRewarded: {} };
   }
 
   function loadState(k = null) {
@@ -704,7 +674,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let state = loadState();
   let boundEmail = (localStorage.getItem(EMAIL_KEY) || '').trim().toLowerCase();
   let studentName = (localStorage.getItem(NAME_KEY) || state.studentName || '').trim();
-  let currentUnit = 'getready';
+  let currentUnit = 'starter';
   let currentStage = 'vocab';
   let vocabMode = 'cards';
   let slowSpeech = false;
@@ -751,9 +721,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!Array.isArray(state.stageProgress[u].vocabQuiz)) state.stageProgress[u].vocabQuiz = [];
     return state.stageProgress[u];
   }
+  function getUnitWrong(u = currentUnit) {
+    if (!state.stageWrong[u]) state.stageWrong[u] = { vocab: [], grammar: [], reading: [] };
+    return state.stageWrong[u];
+  }
 
   let toastTimer = null;
-  function showToast(msg, icon = '🫧') {
+  function showToast(msg, icon = '🍊') {
     const t = document.getElementById('toast');
     document.getElementById('toast-icon').textContent = icon;
     document.getElementById('toast-msg').textContent = msg;
@@ -791,7 +765,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       stopSpeech();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; u.rate = slowSpeech ? 0.65 : 0.92; u.pitch = 1.05;
+      u.lang = 'en-US'; u.rate = slowSpeech ? 0.65 : 0.9; u.pitch = 1.08;
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }
@@ -807,7 +781,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function launchConfetti() {
-    const colors = ['#14b8a6', '#fb7185', '#fbbf24', '#34d399', '#38bdf8'];
+    const colors = ['#f97316', '#38bdf8', '#fbbf24', '#34d399', '#fb7185'];
     for (let i = 0; i < 20; i++) {
       const el = document.createElement('div');
       el.className = 'confetti-piece';
@@ -823,7 +797,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('user-avatar').textContent = state.avatar;
     document.getElementById('stat-points').textContent = state.points;
     document.getElementById('streak-badge').textContent = `🔥 連續 ${state.streak} 天`;
-    document.getElementById('user-level-badge').textContent = Math.floor(state.points / 50) + 1;
+    const lvl = Math.floor(state.points / 40) + 1;
+    document.getElementById('user-level-badge').textContent = lvl;
     const emailBadge = document.getElementById('email-badge-text');
     if (emailBadge) emailBadge.textContent = boundEmail ? (studentName || boundEmail.split('@')[0]).slice(0, 10) : '登入 / 綁定';
 
@@ -846,11 +821,11 @@ document.addEventListener('DOMContentLoaded', () => {
     ['home', 'battle', 'library', 'parent'].forEach(id => document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tab));
     document.querySelectorAll('.nav-btn').forEach(b => {
       const act = b.dataset.tab === tab;
-      b.className = `nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop ${act ? 'bg-teal-600 text-white' : 'bg-white text-teal-800'}`;
+      b.className = `nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-pop ${act ? 'bg-orange-500 text-white' : 'bg-white text-orange-700'}`;
     });
     document.querySelectorAll('.nav-m-btn').forEach(b => {
       const act = b.dataset.tab === tab;
-      b.className = `nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl font-bold text-[11px] ${act ? 'text-teal-700' : 'text-gray-500'}`;
+      b.className = `nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl font-bold text-[11px] ${act ? 'text-orange-600' : 'text-gray-500'}`;
     });
     if (tab === 'battle') updateHeader();
     if (tab === 'library') renderLibrary();
@@ -866,7 +841,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const cnt = ['vocab', 'grammar', 'reading', 'review'].filter(s => doneObj[s]).length;
       const act = key === currentUnit;
       const btn = document.createElement('button');
-      btn.className = `shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm btn-pop border-2 ${act ? 'bg-gradient-to-r from-teal-500 to-rose-400 text-white border-white' : 'bg-white text-teal-800 border-teal-200'}`;
+      btn.className = `shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm btn-pop border-2 ${act ? 'bg-gradient-to-r from-orange-400 to-sky-500 text-white border-white' : 'bg-white text-orange-700 border-orange-200'}`;
       btn.innerHTML = `${u.label} ${cnt === 4 ? '✅' : `(${cnt}/4)`}`;
       btn.addEventListener('click', () => { playTone('click'); currentUnit = key; renderUnitTabs(); updateUnitUI(); renderStage(); });
       wrap.appendChild(btn);
@@ -886,7 +861,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const b = document.getElementById(`done-${st}`);
       if (b) {
         b.textContent = doneObj[st] ? '✅ 通關' : def[st];
-        b.className = `text-[11px] font-black px-2 py-0.5 rounded-full ${doneObj[st] ? 'bg-emerald-100 text-emerald-700' : 'bg-white text-teal-700'}`;
+        b.className = `text-[11px] font-black px-2 py-0.5 rounded-full ${doneObj[st] ? 'bg-emerald-100 text-emerald-700' : 'bg-white text-orange-600'}`;
       }
     });
     document.querySelectorAll('.stage-btn').forEach(btn => btn.classList.toggle('stage-active', btn.dataset.stage === currentStage));
@@ -894,10 +869,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function getCounts(unit, st) {
     const u = UNITS[unit], p = getUnitProg(unit);
-    if (st === 'vocab') return { done: p.vocabCards.length + p.vocabListen.length + p.vocabQuiz.length, total: u.vocab.length * 3 };
-    if (st === 'grammar') return { done: p.grammar.length, total: u.grammar.length };
-    if (st === 'reading') return { done: p.reading.length + p.listening.length, total: u.questions.length + u.listening.length };
-    return { done: state.mistakes.length === 0 ? 1 : 0, total: 1 };
+    if (st === 'vocab') return { done: p.vocabCards.length + p.vocabListen.length + p.vocabQuiz.length, total: u.vocab.length * 3, label: `翻卡 ${p.vocabCards.length}/${u.vocab.length}・聽音 ${p.vocabListen.length}/${u.vocab.length}・測驗 ${p.vocabQuiz.length}/${u.vocab.length}` };
+    if (st === 'grammar') return { done: p.grammar.length, total: u.grammar.length, label: `已完成 ${p.grammar.length} / ${u.grammar.length} 題` };
+    if (st === 'reading') return { done: p.reading.length + p.listening.length, total: u.questions.length + u.listening.length, label: `閱讀 ${p.reading.length}/${u.questions.length}・聽力 ${p.listening.length}/${u.listening.length}` };
+    return { done: state.mistakes.length === 0 ? 1 : 0, total: 1, label: state.mistakes.length === 0 ? '錯題清空！' : `剩餘 ${state.mistakes.length} 隻` };
   }
 
   function checkAuto(st) {
@@ -932,13 +907,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const modes = document.createElement('div');
       modes.className = 'flex flex-wrap gap-2 mb-4';
       [
-        { id: 'cards', label: `🃏 翻翻卡 (${p.vocabCards.length}/${u.vocab.length})`, cls: 'bg-teal-600 text-white' },
-        { id: 'listen', label: `🎧 聽音辨字 (${p.vocabListen.length}/${u.vocab.length})`, cls: 'bg-rose-500 text-white' },
-        { id: 'quiz', label: `📝 單字測驗 (${p.vocabQuiz.length}/${u.vocab.length})`, cls: 'bg-emerald-600 text-white' },
+        { id: 'cards', label: `🃏 翻翻卡 (${p.vocabCards.length}/${u.vocab.length})`, cls: 'bg-orange-500 text-white' },
+        { id: 'listen', label: `🎧 聽音辨字 (${p.vocabListen.length}/${u.vocab.length})`, cls: 'bg-sky-500 text-white' },
+        { id: 'quiz', label: `📝 單字測驗 (${p.vocabQuiz.length}/${u.vocab.length})`, cls: 'bg-emerald-500 text-white' },
         { id: 'spell', label: `🔥 拼字挑戰 (${p.vocabSpell.length}/${u.vocab.length})・不計過關`, cls: 'bg-amber-500 text-white' }
       ].forEach(m => {
         const b = document.createElement('button');
-        b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold btn-pop ${vocabMode === m.id ? m.cls : 'bg-teal-50 text-teal-800'}`;
+        b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold btn-pop ${vocabMode === m.id ? m.cls : 'bg-orange-50 text-orange-700'}`;
         b.textContent = m.label;
         b.addEventListener('click', () => { vocabMode = m.id; renderStage(); });
         modes.appendChild(b);
@@ -953,13 +928,13 @@ document.addEventListener('DOMContentLoaded', () => {
           wrap.className = 'flip-wrap h-36 cursor-pointer';
           wrap.innerHTML = `
             <div class="flip-inner">
-              <div class="flip-front rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-50 border-2 ${p.vocabCards.includes(i) ? 'border-emerald-400' : 'border-teal-200'} p-3 flex flex-col items-center justify-center">
+              <div class="flip-front rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 border-2 ${p.vocabCards.includes(i) ? 'border-emerald-400' : 'border-orange-200'} p-3 flex flex-col items-center justify-center">
                 <div class="text-3xl mb-1">${w.icon}</div>
-                <div class="font-cute font-bold text-xl text-teal-900">${w.en}</div>
-                <button class="btn-say mt-2 px-3 py-1 rounded-full bg-white text-teal-700 text-xs font-bold border border-teal-200">🔊 發音</button>
+                <div class="font-cute font-bold text-xl text-orange-800">${w.en}</div>
+                <button class="btn-say mt-2 px-3 py-1 rounded-full bg-white text-orange-600 text-xs font-bold border border-orange-200">🔊 發音</button>
               </div>
-              <div class="flip-back rounded-2xl bg-gradient-to-br from-amber-50 to-rose-50 border-2 border-rose-200 p-3 flex flex-col items-center justify-center text-center">
-                <div class="font-black text-lg text-rose-700">${w.zh}</div>
+              <div class="flip-back rounded-2xl bg-gradient-to-br from-sky-50 to-cyan-50 border-2 border-sky-200 p-3 flex flex-col items-center justify-center text-center">
+                <div class="font-black text-lg text-sky-800">${w.zh}</div>
                 <div class="text-[11px] text-gray-600 mt-1">${w.ex}</div>
               </div>
             </div>`;
@@ -970,36 +945,36 @@ document.addEventListener('DOMContentLoaded', () => {
         box.appendChild(grid);
       } else if (vocabMode === 'listen') {
         u.vocab.forEach((w, i) => {
-          const others = u.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 3);
+          const others = u.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 2);
           const opts = [w.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
           const card = document.createElement('div');
-          card.className = 'mb-3 p-4 rounded-2xl bg-rose-50 border border-rose-200';
-          card.innerHTML = `<div class="flex justify-between mb-2"><span class="font-bold text-sm text-rose-800">第 ${i + 1} 題 ${p.vocabListen.includes(i) ? '✅' : ''}</span><button class="play-w px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-bold btn-pop">🔊 播放</button></div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          card.className = 'mb-3 p-4 rounded-2xl bg-sky-50 border border-sky-200';
+          card.innerHTML = `<div class="flex justify-between mb-2"><span class="font-bold text-sm text-sky-800">第 ${i + 1} 題 ${p.vocabListen.includes(i) ? '✅' : ''}</span><button class="play-w px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-bold btn-pop">🔊 播放</button></div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
           card.querySelector('.play-w').addEventListener('click', () => speak(w.en));
           const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
           opts.forEach(o => {
             const b = document.createElement('button');
-            b.className = 'px-4 py-1.5 rounded-xl bg-white border border-rose-200 text-sm font-bold btn-pop';
+            b.className = 'px-4 py-1.5 rounded-xl bg-white border border-sky-200 text-sm font-bold btn-pop';
             b.textContent = o;
-            b.addEventListener('click', () => handleMCQ(o === w.zh, fb, 'vocabListen', i, `${w.en}`, w.zh, '再聽一次'));
+            b.addEventListener('click', () => handleMCQ(o === w.zh, fb, 'vocabListen', i, 'vocab', `${w.en}`, w.zh, '再聽一次'));
             optsEl.appendChild(b);
           });
           box.appendChild(card);
         });
       } else if (vocabMode === 'quiz') {
         u.vocab.forEach((w, i) => {
-          const others = u.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 3);
+          const others = u.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 2);
           const opts = [w.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
           const card = document.createElement('div');
           card.className = 'mb-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200';
-          card.innerHTML = `<div class="flex justify-between mb-2"><span class="font-bold text-sm text-emerald-900">${w.icon} ${i + 1}. <span class="font-cute text-base text-teal-800">${w.en}</span> 是什麼意思？ ${p.vocabQuiz.includes(i) ? '✅' : ''}</span><button class="play-w px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold btn-pop">🔊 發音</button></div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          card.innerHTML = `<div class="flex justify-between mb-2"><span class="font-bold text-sm text-emerald-800">${i + 1}. <span class="font-cute text-base text-orange-700">${w.en}</span> 是什麼意思？ ${p.vocabQuiz.includes(i) ? '✅' : ''}</span><button class="play-w px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold btn-pop">🔊 發音</button></div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
           card.querySelector('.play-w').addEventListener('click', () => speak(w.en));
           const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
           opts.forEach(o => {
             const b = document.createElement('button');
             b.className = 'px-4 py-1.5 rounded-xl bg-white border border-emerald-200 text-sm font-bold btn-pop';
             b.textContent = o;
-            b.addEventListener('click', () => handleMCQ(o === w.zh, fb, 'vocabQuiz', i, `單字測驗：${w.en}`, w.zh, '看英文選中文意思'));
+            b.addEventListener('click', () => handleMCQ(o === w.zh, fb, 'vocabQuiz', i, 'vocab', `單字測驗：${w.en}`, w.zh, '看英文選中文'));
             optsEl.appendChild(b);
           });
           box.appendChild(card);
@@ -1011,8 +986,8 @@ document.addEventListener('DOMContentLoaded', () => {
         box.appendChild(challengeTip);
         u.vocab.forEach((w, i) => {
           const card = document.createElement('div');
-          card.className = 'mb-3 p-4 rounded-2xl bg-amber-50 border border-amber-200';
-          card.innerHTML = `<div class="flex justify-between mb-2"><span class="font-bold text-sm text-amber-900">${w.icon} ${w.zh} ${p.vocabSpell.includes(i) ? '✅' : ''}</span><button class="play-w px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-bold btn-pop">🔊 提示</button></div><div class="flex gap-2"><input type="text" placeholder="輸入英文..." class="sp-in flex-1 px-3 py-2 rounded-xl border-2 border-amber-200 bg-white text-sm font-bold outline-none"><button class="sp-btn px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold btn-pop">送出</button></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          card.className = 'mb-3 p-4 rounded-2xl bg-orange-50 border border-orange-200';
+          card.innerHTML = `<div class="flex justify-between mb-2"><span class="font-bold text-sm text-orange-800">${w.icon} ${w.zh} ${p.vocabSpell.includes(i) ? '✅' : ''}</span><button class="play-w px-3 py-1 rounded-full bg-orange-500 text-white text-xs font-bold btn-pop">🔊 提示</button></div><div class="flex gap-2"><input type="text" placeholder="輸入英文..." class="sp-in flex-1 px-3 py-2 rounded-xl border-2 border-orange-200 bg-white text-sm font-bold outline-none"><button class="sp-btn px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold btn-pop">送出</button></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
           card.querySelector('.play-w').addEventListener('click', () => speak(w.en));
           const inp = card.querySelector('.sp-in'), fb = card.querySelector('.fb');
           card.querySelector('.sp-btn').addEventListener('click', () => {
@@ -1035,23 +1010,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
     } else if (currentStage === 'grammar') {
-      box.innerHTML = `<h4 class="font-black text-rose-700 text-base mb-2">✏️ ${u.grammarTitle}</h4><p class="text-xs text-rose-600 font-bold mb-3">💡 ${u.grammarTip}</p>`;
+      box.innerHTML = `<h4 class="font-black text-sky-700 text-base mb-2">💬 ${u.grammarTitle}</h4><p class="text-xs text-sky-600 font-bold mb-3">💡 ${u.grammarTip}</p>`;
       u.grammar.forEach((g, i) => {
         const card = document.createElement('div');
-        card.className = 'mb-3 p-4 rounded-2xl bg-rose-50 border border-rose-200';
-        card.innerHTML = `<div class="font-bold text-sm text-rose-900 mb-2">${i + 1}. ${g.q} ${p.grammar.includes(i) ? '✅' : ''}</div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+        card.className = 'mb-3 p-4 rounded-2xl bg-sky-50 border border-sky-200';
+        card.innerHTML = `<div class="font-bold text-sm text-sky-900 mb-2">${i + 1}. ${g.q} ${p.grammar.includes(i) ? '✅' : ''}</div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
         const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
         g.options.forEach(o => {
           const b = document.createElement('button');
-          b.className = 'px-4 py-1.5 rounded-xl bg-white border border-rose-200 text-sm font-bold btn-pop';
+          b.className = 'px-4 py-1.5 rounded-xl bg-white border border-sky-200 text-sm font-bold btn-pop';
           b.textContent = o;
-          b.addEventListener('click', () => handleMCQ(o === g.ans, fb, 'grammar', i, g.q, g.ans, g.hint));
+          b.addEventListener('click', () => handleMCQ(o === g.ans, fb, 'grammar', i, 'grammar', g.q, g.ans, g.hint));
           optsEl.appendChild(b);
         });
         box.appendChild(card);
       });
     } else if (currentStage === 'reading') {
-      box.innerHTML = `<div class="flex justify-between items-center mb-3"><h4 class="font-black text-amber-800">📖 ${u.readingTitle}</h4><button id="btn-read-st" class="px-3.5 py-1.5 rounded-full bg-amber-500 text-white text-xs font-bold btn-pop">🔊 朗讀課文</button></div><div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm sm:text-base font-bold text-gray-800 mb-4 leading-relaxed">${u.story}</div>`;
+      box.innerHTML = `<div class="flex justify-between items-center mb-3"><h4 class="font-black text-amber-700">📖 ${u.readingTitle}</h4><button id="btn-read-st" class="px-3.5 py-1.5 rounded-full bg-orange-500 text-white text-xs font-bold btn-pop">🔊 朗讀課文</button></div><div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-base font-bold text-gray-800 mb-4">${u.story}</div>`;
       box.querySelector('#btn-read-st').addEventListener('click', () => speak(u.story));
       u.questions.forEach((rq, i) => {
         const card = document.createElement('div');
@@ -1062,28 +1037,28 @@ document.addEventListener('DOMContentLoaded', () => {
           const b = document.createElement('button');
           b.className = 'px-4 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-sm font-bold btn-pop';
           b.textContent = o;
-          b.addEventListener('click', () => handleMCQ(o === rq.ans, fb, 'reading', i, rq.q, rq.ans, '再讀一次課文喔！'));
+          b.addEventListener('click', () => handleMCQ(o === rq.ans, fb, 'reading', i, 'reading', rq.q, rq.ans, '再聽一次故事喔！'));
           optsEl.appendChild(b);
         });
         box.appendChild(card);
       });
       u.listening.forEach((lq, i) => {
         const card = document.createElement('div');
-        card.className = 'mb-3 p-4 rounded-2xl bg-teal-50 border border-teal-200';
-        card.innerHTML = `<div class="flex justify-between mb-2"><span class="font-bold text-sm text-teal-900">🎧 ${lq.q} ${p.listening.includes(i) ? '✅' : ''}</span><button class="pl px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-bold btn-pop">🔊 播放</button></div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+        card.className = 'mb-3 p-4 rounded-2xl bg-sky-50 border border-sky-200';
+        card.innerHTML = `<div class="flex justify-between mb-2"><span class="font-bold text-sm text-sky-900">🎧 ${lq.q} ${p.listening.includes(i) ? '✅' : ''}</span><button class="pl px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-bold btn-pop">🔊 播放</button></div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
         card.querySelector('.pl').addEventListener('click', () => speak(lq.say));
         const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
         lq.options.forEach(o => {
           const b = document.createElement('button');
-          b.className = 'px-4 py-1.5 rounded-xl bg-white border border-teal-200 text-sm font-bold btn-pop';
+          b.className = 'px-4 py-1.5 rounded-xl bg-white border border-sky-200 text-sm font-bold btn-pop';
           b.textContent = o;
-          b.addEventListener('click', () => handleMCQ(o === lq.ans, fb, 'listening', i, lq.q, lq.ans, '再聽一次'));
+          b.addEventListener('click', () => handleMCQ(o === lq.ans, fb, 'listening', i, 'reading', lq.q, lq.ans, '再聽一次'));
           optsEl.appendChild(b);
         });
         box.appendChild(card);
       });
     } else {
-      box.innerHTML = `<h4 class="font-black text-emerald-800 mb-3">👾 錯題小怪獸復仇區</h4>`;
+      box.innerHTML = `<h4 class="font-black text-emerald-700 mb-3">👾 錯題小怪獸復仇區</h4>`;
       if (state.mistakes.length === 0) {
         box.innerHTML += `<div class="text-center py-8 rounded-2xl bg-emerald-50 border border-emerald-200 font-black text-emerald-700">🎉 目前 0 隻錯題小怪獸！</div>`;
         checkAuto('review');
@@ -1091,7 +1066,7 @@ document.addEventListener('DOMContentLoaded', () => {
         state.mistakes.forEach((m, idx) => {
           const c = document.createElement('div');
           c.className = 'mb-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex justify-between items-center gap-2';
-          c.innerHTML = `<div><div class="font-bold text-sm">${m.q}</div><div class="text-xs text-emerald-700 font-bold">答案：${m.ans}</div></div><button class="df px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold btn-pop">✅ 我會了 (+1⭐)</button>`;
+          c.innerHTML = `<div><div class="font-bold text-sm">${m.q}</div><div class="text-xs text-emerald-700 font-bold">答案：${m.ans}</div></div><button class="df px-3 py-1.5 rounded-xl bg-orange-500 text-white text-xs font-bold btn-pop">✅ 我會了 (+1⭐)</button>`;
           c.querySelector('.df').addEventListener('click', () => { state.mistakes.splice(idx, 1); state.points += 1; saveState(); playTone('correct'); renderStage(); });
           box.appendChild(c);
         });
@@ -1099,7 +1074,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function handleMCQ(ok, fb, pKey, idx, q, ans, hint) {
+  function handleMCQ(ok, fb, pKey, idx, st, q, ans, hint) {
     fb.classList.remove('hidden');
     if (ok) {
       playTone('correct'); updateCombo(true);
@@ -1115,7 +1090,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==================== LIBRARY (IndexedDB) ====================
-  const DB_NAME = 'grade5_ww5_lib_db', STORE = 'files';
+  const DB_NAME = 'grade3_hwg1_lib_db', STORE = 'files';
   let activeFolder = null, blobUrls = [];
   function openDb() {
     return new Promise((res, rej) => {
@@ -1129,15 +1104,14 @@ document.addEventListener('DOMContentLoaded', () => {
   async function delFile(id) { const db = await openDb(); return new Promise((res, rej) => { const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).delete(id); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
 
   function detectFolder(name) {
-    if (/WW5/i.test(name)) {
-      if (/Get\s*Ready/i.test(name)) return 'WW5 Get Ready';
-      if (/_U1_/i.test(name)) return 'WW5 Unit 1';
-      if (/_U2_/i.test(name)) return 'WW5 Unit 2';
-      if (/Review\s*1|_R1_/i.test(name)) return 'WW5 Review 1';
-      if (/_U3_/i.test(name)) return 'WW5 Unit 3';
-      if (/_U4_/i.test(name)) return 'WW5 Unit 4';
-      if (/Review\s*2|_R2_/i.test(name)) return 'WW5 Review 2';
-      if (/Culture/i.test(name)) return 'WW5 Culture';
+    if (/HWG1/i.test(name)) {
+      if (/Starter/i.test(name)) return 'HWG1 Starter';
+      if (/_U1_/i.test(name)) return 'HWG1 Unit 1';
+      if (/_U2_/i.test(name)) return 'HWG1 Unit 2';
+      if (/_R1_/i.test(name)) return 'HWG1 Review 1';
+      if (/_U3_/i.test(name)) return 'HWG1 Unit 3';
+      if (/_U4_/i.test(name)) return 'HWG1 Unit 4';
+      if (/_R2_/i.test(name)) return 'HWG1 Review 2';
     }
     return name.replace(/\.[^/.]+$/, '') || '未分類課本';
   }
@@ -1150,13 +1124,13 @@ document.addEventListener('DOMContentLoaded', () => {
     files.forEach(f => { if (!groups[f.folder]) groups[f.folder] = []; groups[f.folder].push(f); });
     const names = Object.keys(groups).sort();
     if (!names.length) {
-      grid.innerHTML = `<div class="sm:col-span-3 text-center py-6 rounded-2xl bg-teal-50 border-2 border-dashed border-teal-200 text-xs font-bold text-teal-700">尚未匯入檔案，點擊上方選擇 WW5 課本/習作 PDF 或音檔！</div>`;
+      grid.innerHTML = `<div class="sm:col-span-3 text-center py-6 rounded-2xl bg-orange-50 border-2 border-dashed border-orange-200 text-xs font-bold text-orange-600">尚未匯入檔案，點擊上方選擇 HWG1 課本/習作 PDF 或音檔！</div>`;
       return;
     }
     names.forEach(n => {
       const card = document.createElement('button');
-      card.className = 'text-left p-4 rounded-2xl bg-gradient-to-br from-teal-50 to-amber-50 border-2 border-teal-200 btn-pop';
-      card.innerHTML = `<div class="text-3xl mb-1">📁</div><div class="font-black text-teal-900 text-sm">${n}</div><div class="text-xs text-gray-500 font-bold mt-1">${groups[n].length} 個檔案</div>`;
+      card.className = 'text-left p-4 rounded-2xl bg-gradient-to-br from-orange-50 to-sky-50 border-2 border-orange-200 btn-pop';
+      card.innerHTML = `<div class="text-3xl mb-1">📁</div><div class="font-black text-orange-800 text-sm">${n}</div><div class="text-xs text-gray-500 font-bold mt-1">${groups[n].length} 個檔案</div>`;
       card.addEventListener('click', () => {
         activeFolder = n;
         blobUrls.forEach(u => URL.revokeObjectURL(u)); blobUrls = [];
@@ -1167,12 +1141,12 @@ document.addEventListener('DOMContentLoaded', () => {
         groups[n].forEach(f => {
           const url = URL.createObjectURL(f.blob); blobUrls.push(url);
           const row = document.createElement('div');
-          row.className = 'p-3 rounded-2xl bg-white border border-teal-200 space-y-2';
+          row.className = 'p-3 rounded-2xl bg-white border border-orange-200 space-y-2';
           if (f.kind === 'audio') {
             row.innerHTML = `<div class="flex justify-between"><span class="text-xs font-bold">🎧 ${f.name}</span><button class="d text-xs text-rose-500">🗑️</button></div><audio controls class="w-full h-9" src="${url}"></audio>`;
             aEl.appendChild(row);
           } else {
-            row.innerHTML = `<div class="flex justify-between"><span class="text-xs font-bold">📄 ${f.name}</span><a href="${url}" target="_blank" class="text-xs text-teal-600 font-bold">新視窗開啟</a></div><iframe src="${url}" class="w-full h-[420px] rounded-xl border"></iframe>`;
+            row.innerHTML = `<div class="flex justify-between"><span class="text-xs font-bold">📄 ${f.name}</span><a href="${url}" target="_blank" class="text-xs text-sky-600 font-bold">新視窗開啟</a></div><iframe src="${url}" class="w-full h-[420px] rounded-xl border"></iframe>`;
             pEl.appendChild(row);
           }
           const db = row.querySelector('.d');
@@ -1184,7 +1158,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==================== WIRE EVENTS ====================
-  // Battle Mini-Game (花費 5 ⭐ 兌換遊玩)
+  // Battle Mini-Game (花費 5 ⭐ 兌換遊玩，三選一)
   const BATTLE_COST = 5;
   const ENEMIES = ['👹', '👻', '🐉', '🦖', '🧛', '🤖'];
   let bPlayerHp = 3, bEnemyHp = 5, bCurrentWord = null;
@@ -1205,7 +1179,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function nextBattleQuestion() {
     const pool = getAllVocabPool();
     bCurrentWord = pool[Math.floor(Math.random() * pool.length)];
-    const others = pool.filter(x => x.en !== bCurrentWord.en && x.zh !== bCurrentWord.zh).sort(() => 0.5 - Math.random()).slice(0, 3);
+    const others = pool.filter(x => x.en !== bCurrentWord.en && x.zh !== bCurrentWord.zh).sort(() => 0.5 - Math.random()).slice(0, 2);
     const opts = [bCurrentWord.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
 
     document.getElementById('battle-word-en').textContent = bCurrentWord.en;
@@ -1216,7 +1190,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     opts.forEach(o => {
       const btn = document.createElement('button');
-      btn.className = 'px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 text-sm font-bold text-teal-900 btn-pop';
+      btn.className = 'px-4 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 border-2 border-orange-200 text-sm font-bold text-orange-900 btn-pop';
       btn.textContent = o;
       btn.addEventListener('click', () => {
         if (bPlayerHp <= 0 || bEnemyHp <= 0) return;
@@ -1271,7 +1245,7 @@ document.addEventListener('DOMContentLoaded', () => {
     saveState();
     bPlayerHp = 3;
     bEnemyHp = 5;
-    document.getElementById('battle-player-icon').textContent = state.avatar || '👾';
+    document.getElementById('battle-player-icon').textContent = state.avatar || '🐶';
     document.getElementById('battle-enemy-icon').textContent = ENEMIES[Math.floor(Math.random() * ENEMIES.length)];
     document.getElementById('battle-lobby').classList.add('hidden');
     document.getElementById('battle-result').classList.add('hidden');
@@ -1314,7 +1288,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const w = document.getElementById('avatar-options'); w.innerHTML = '';
     AVATARS.forEach(a => {
       const b = document.createElement('button');
-      b.className = 'text-3xl p-2 rounded-2xl bg-teal-50 border-2 border-teal-200 btn-pop'; b.textContent = a;
+      b.className = 'text-3xl p-2 rounded-2xl bg-orange-50 border-2 border-orange-200 btn-pop'; b.textContent = a;
       b.addEventListener('click', () => { state.avatar = a; saveState(); document.getElementById('avatar-modal').classList.add('hidden'); });
       w.appendChild(b);
     });
@@ -1359,7 +1333,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ov = document.getElementById('library-folder-override').value.trim();
     for (const f of files) {
       const isPdf = f.name.toLowerCase().endsWith('.pdf');
-      await saveFile({ id: 'g5_' + Date.now() + Math.random().toString(36).slice(2, 6), name: f.name, folder: ov || detectFolder(f.name), kind: isPdf ? 'pdf' : 'audio', blob: f });
+      await saveFile({ id: 'g3_' + Date.now() + Math.random().toString(36).slice(2, 6), name: f.name, folder: ov || detectFolder(f.name), kind: isPdf ? 'pdf' : 'audio', blob: f });
     }
     showToast(`成功匯入 ${files.length} 個檔案！`, '📚');
     renderLibrary();
@@ -1372,8 +1346,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Export/Import JSON
   document.getElementById('btn-export-json').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify({ app: '小五英文奇幻島', boundEmail, state }, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'grade5_english_backup.json'; a.click();
+    const blob = new Blob([JSON.stringify({ app: '小三英文快樂島', boundEmail, state }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'grade3_english_backup.json'; a.click();
     showToast('已匯出備份檔！', '📤');
   });
   document.getElementById('input-import-json').addEventListener('change', e => {
